@@ -32,16 +32,18 @@ local savedType: Enum.CameraType = Enum.CameraType.Custom
 local savedFov = 70
 local timesViewed = 0
 
-local CAM_NAMES = { "CAM 1  LOOB NG TINDAHAN", "CAM 2  HARAPAN", "CAM 3  CR / GILID", "CAM 4  HIGHWAY" }
+local CAM_NAMES = { "CAM 1  LOOB NG TINDAHAN", "CAM 2  HARAPAN", "CAM 3  CR / GILID", "CAM 4  HIGHWAY", "CAM 5  SULOK NG TINDAHAN" }
 
 local function views(): { BasePart }
 	local map = workspace:FindFirstChild("Map")
 	local f = map and map:FindFirstChild("CCTVViews")
 	local list = {}
-	for i = 1, 4 do
+	for i = 1, 12 do
 		local p = f and f:FindFirstChild("CAM" .. i)
 		if p then
 			table.insert(list, p :: BasePart)
+		else
+			break
 		end
 	end
 	return list
@@ -109,13 +111,13 @@ local function buildGui()
 		b.Activated:Connect(cb)
 	end
 	button("◀", UDim2.new(0.5, -96, 1, 0), function()
-		camIndex = (camIndex - 2) % 4 + 1
+		camIndex = (camIndex - 2) % math.max(#views(), 1) + 1
 	end)
 	button("✕", UDim2.new(0.5, 0, 1, 0), function()
 		_G.HG_CloseCCTV()
 	end)
 	button("▶", UDim2.new(0.5, 96, 1, 0), function()
-		camIndex = camIndex % 4 + 1
+		camIndex = camIndex % math.max(#views(), 1) + 1
 	end)
 
 	g.Parent = player:WaitForChild("PlayerGui")
@@ -222,9 +224,9 @@ local function open()
 		end
 		local k = input.KeyCode
 		if k == Enum.KeyCode.A or k == Enum.KeyCode.Left or k == Enum.KeyCode.DPadLeft then
-			camIndex = (camIndex - 2) % 4 + 1
+			camIndex = (camIndex - 2) % math.max(#views(), 1) + 1
 		elseif k == Enum.KeyCode.D or k == Enum.KeyCode.Right or k == Enum.KeyCode.DPadRight then
-			camIndex = camIndex % 4 + 1
+			camIndex = camIndex % math.max(#views(), 1) + 1
 		elseif k == Enum.KeyCode.Q or k == Enum.KeyCode.Escape or k == Enum.KeyCode.ButtonB or k == Enum.KeyCode.Backspace then
 			_G.HG_CloseCCTV()
 		end
@@ -291,7 +293,7 @@ RunService.RenderStepped:Connect(function(dt)
 		stamp.Text = string.format("12-07-1998  %s  :%02d", Util.formatClock(mins), secs)
 	end
 	if cc then
-		cc.Brightness = 0.03 + math.random() * 0.03
+		cc.Brightness = (player:GetAttribute("HG_ReduceFlashing") == true) and 0.045 or (0.03 + math.random() * 0.03)
 	end
 end)
 

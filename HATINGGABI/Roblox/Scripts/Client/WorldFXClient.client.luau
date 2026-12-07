@@ -234,7 +234,11 @@ local function applySurge(active: boolean)
 					if not surgeLights[l] then
 						surgeLights[l] = l.Brightness
 					end
-					l.Brightness = surgeLights[l] * (rng:NextNumber() < 0.45 and 0.02 or rng:NextNumber(0.6, 1.6))
+					if player:GetAttribute("HG_ReduceFlashing") == true then
+						l.Brightness = surgeLights[l] * 0.45 -- steady dim instead of strobing
+					else
+						l.Brightness = surgeLights[l] * (rng:NextNumber() < 0.45 and 0.02 or rng:NextNumber(0.6, 1.6))
+					end
 				end
 			end
 		end
@@ -287,7 +291,7 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 
 	-- broken fluorescent / streetlight flicker
-	if t > flickerNext and #flickers > 0 then
+	if t > flickerNext and #flickers > 0 and player:GetAttribute("HG_ReduceFlashing") ~= true then
 		flickerNext = t + rng:NextNumber(0.8, 4)
 		local f = flickers[rng:NextInteger(1, #flickers)]
 		if f.light.Parent and not flickerOff[f.light] then

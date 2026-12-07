@@ -374,6 +374,31 @@ signal.Event:Connect(function(kind: string, a: any, b: any)
 	end
 end)
 
+-- Wall fan: E toggles it; the client spins the blades and sweeps the head.
+function handlers.WallFan(m: Model)
+	local pp = makePrompt(m, "Buksan [Turn on]", "Bentilador")
+	if not pp then
+		return
+	end
+	local function apply(on: boolean)
+		m:SetAttribute("On", on)
+		pp.ActionText = on and "Patayin [Turn off]" or "Buksan [Turn on]"
+		local hum = soundOn(m, "fridge_hum_loop", { Looped = true, Volume = 0.22, PlaybackSpeed = 1.55, RollOffMaxDistance = 30 })
+		if hum then
+			if on then
+				hum:Play()
+			else
+				hum:Stop()
+			end
+		end
+	end
+	apply(m:GetAttribute("On") == true)
+	pp.Triggered:Connect(function(_player)
+		apply(not (m:GetAttribute("On") == true))
+		Util.playAt("switch_click", m:GetPivot().Position, { Volume = 0.6 })
+	end)
+end
+
 -- ======================================================================================
 -- Bind everything (and anything streamed/added later)
 -- ======================================================================================

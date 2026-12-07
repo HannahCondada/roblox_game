@@ -17,6 +17,12 @@ local sprinting = false
 local flashlightOn = false
 local bobT = 0
 local stepAccum = 0
+local bobAmp = 0 -- smoothed head-bob amplitude (no sudden jumps)
+
+-- Settings: player attribute "HG_HeadBob" (true/false), toggled from the settings menu
+if player:GetAttribute("HG_HeadBob") == nil then
+	player:SetAttribute("HG_HeadBob", true)
+end
 
 player:SetAttribute("Stamina", 1)
 player:SetAttribute("Flashlight", false)
@@ -139,23 +145,33 @@ RunService:BindToRenderStep("HG_FirstPerson", Enum.RenderPriority.Camera.Value +
 	local targetFov = Config.FIELD_OF_VIEW + (wantSprint and 6 or 0)
 	camera.FieldOfView += (targetFov - camera.FieldOfView) * math.min(1, dt * 6)
 
-	-- head bob (only in camera space, does not affect the character)
-	local speed = root.AssemblyLinearVelocity.Magnitude
+	-- head bob synced to footsteps (only in camera space, does not affect the character)
+	-- one gentle dip per step, a soft left/right sway every two steps, tiny roll.
+	local flatVel = root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)
+	local speed = flatVel.Magnitude
+	local stride = wantSprint and 5.6 or 4.4 -- studs per step
 	if moving then
-		bobT += dt * (wantSprint and 13 or 8.5)
-		stepAccum += dt * speed
-		local stride = wantSprint and 6.2 or 5
-		if stepAccum >= stride then
-			stepAccum = 0
+		local prevStep = math.floor(bobT / math.pi + 0.5)
+		bobT += speed * dt * math.pi / stride
+		-- footstep lands at the bottom of each dip
+		if math.floor(bobT / math.pi + 0.5) ~= prevStep then
 			footstep(root, speed)
 		end
-	else
-		bobT += dt * 1.2
 	end
-	local amp = moving and (wantSprint and 0.11 or 0.06) or 0.012
-	local bobY = math.sin(bobT) * amp
-	local bobX = math.cos(bobT * 0.5) * amp * 0.7
-	camera.CFrame = camera.CFrame * CFrame.new(bobX, bobY, 0) * CFrame.Angles(0, 0, math.rad(bobX * 6))
+	local bobOn = player:GetAttribute("HG_HeadBob") ~= false
+	local targetAmp = 0
+	if bobOn and moving then
+		targetAmp = wantSprint and 0.085 or 0.055
+	end
+	-- ease in/out so starting and stopping never jerk the view
+	bobAmp += (targetAmp - bobAmp) * math.min(1, dt * 6)
+	if bobAmp > 0.0005 then
+		local dip = math.abs(math.sin(bobT))          -- 0 at mid-stride, 1 when the foot lands
+		local bobY = -dip * bobAmp
+		local bobX = math.sin(bobT) * bobAmp * 0.45   -- sway toward the stepping foot
+		local roll = math.rad(math.sin(bobT) * bobAmp * 6)
+		camera.CFrame = camera.CFrame * CFrame.new(bobX, bobY, 0) * CFrame.Angles(0, 0, roll)
+	end
 
 	-- flashlight follows camera with a little lag
 	local target = camera.CFrame * CFrame.new(0.6, -0.5, -0.4)

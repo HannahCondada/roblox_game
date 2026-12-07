@@ -13,5 +13,8 @@
  {"file": "Scripts/Client/CCTVClient.client.luau", "path": "StarterPlayer.StarterPlayerScripts.CCTVClient", "class": "LocalScript"},
  {"file": "Scripts/Client/WorldFXClient.client.luau", "path": "StarterPlayer.StarterPlayerScripts.WorldFXClient", "class": "LocalScript"},
  {"file": "UI/GameUI.client.luau", "path": "StarterGui.GameUI.Controller", "class": "LocalScript"},
- {"file": "UI/InteractionUI.client.luau", "path": "StarterGui.InteractionUI.Controller", "class": "LocalScript"}
+ {"file": "UI/InteractionUI.client.luau", "path": "StarterGui.InteractionUI.Controller", "class": "LocalScript"},
+ {"file": "Scripts/Server/SettingsStore.server.luau", "path": "ServerScriptService.SettingsStore", "class": "Script"},
+ {"file": "Scripts/Client/SettingsMenu.client.luau", "path": "StarterPlayer.StarterPlayerScripts.SettingsMenu", "class": "LocalScript"},
+ {"file": "Scripts/Client/WallFanClient.client.luau", "path": "StarterPlayer.StarterPlayerScripts.WallFanClient", "class": "LocalScript"}
 ]
