@@ -1,0 +1,2076 @@
+{
+ "unit": "metre",
+ "front": "-Y",
+ "categories": {
+  "Buildings": {
+   "Canopy": {
+    "origin": [
+     14.069999694824219,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Canopy",
+     "Canopy_GlowWhite",
+     "Canopy_GlowOrange",
+     "Canopy_BrandPanel"
+    ],
+    "parts": {
+     "Canopy": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Canopy_GlowWhite": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Canopy_GlowOrange": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Canopy_BrandPanel": [
+      0.0,
+      -6.090000152587891,
+      5.119999885559082
+     ]
+    },
+    "size": [
+     18.139999389648438,
+     12.21500015258789,
+     1.2300000190734863
+    ],
+    "notes": {},
+    "tris": 552
+   },
+   "CanopyColumn": {
+    "origin": [
+     25.614999771118164,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "CanopyColumn"
+    ],
+    "parts": {
+     "CanopyColumn": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.949999988079071,
+     0.949999988079071,
+     5.0
+    ],
+    "notes": {},
+    "tris": 72
+   },
+   "Store": {
+    "origin": [
+     34.790000915527344,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Store",
+     "Store_GlowWarm",
+     "Store_Glass_Glass",
+     "Store_Sign"
+    ],
+    "parts": {
+     "Store": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Store_GlowWarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Store_Glass_Glass": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Store_Sign": [
+      0.0,
+      -4.389999866485596,
+      3.4100000858306885
+     ]
+    },
+    "size": [
+     12.899999618530273,
+     10.800000190734863,
+     4.230000019073486
+    ],
+    "notes": {
+     "door_hinge": [
+      -4.15,
+      -4.0,
+      0.18
+     ]
+    },
+    "tris": 652
+   },
+   "StoreDoor": {
+    "origin": [
+     42.98999786376953,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "StoreDoor",
+     "StoreDoor_Glass_Glass"
+    ],
+    "parts": {
+     "StoreDoor": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "StoreDoor_Glass_Glass": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.3200000524520874,
+     0.11500000208616257,
+     2.240000009536743
+    ],
+    "notes": {},
+    "tris": 84
+   },
+   "Restroom": {
+    "origin": [
+     48.209999084472656,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Restroom",
+     "Restroom_GlowWarm",
+     "Restroom_Sign"
+    ],
+    "parts": {
+     "Restroom": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Restroom_GlowWarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Restroom_Sign": [
+      0.0,
+      -1.3899999856948853,
+      2.369999885559082
+     ]
+    },
+    "size": [
+     3.799999952316284,
+     3.3855557441711426,
+     3.137479543685913
+    ],
+    "notes": {},
+    "tris": 296
+   },
+   "RestroomDoor": {
+    "origin": [
+     52.11000061035156,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "RestroomDoor"
+    ],
+    "parts": {
+     "RestroomDoor": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.8600000143051147,
+     0.1550000011920929,
+     2.059999942779541
+    ],
+    "notes": {},
+    "tris": 68
+   },
+   "WaitingShed": {
+    "origin": [
+     57.21999740600586,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "WaitingShed",
+     "WaitingShed_Sign"
+    ],
+    "parts": {
+     "WaitingShed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "WaitingShed_Sign": [
+      0.0,
+      -1.0,
+      2.25
+     ]
+    },
+    "size": [
+     4.5,
+     2.3869855403900146,
+     2.8359451293945312
+    ],
+    "notes": {},
+    "tris": 144
+   },
+   "SariSari": {
+    "origin": [
+     63.27000045776367,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "SariSari",
+     "SariSari_GlowWarm",
+     "SariSari_Sign"
+    ],
+    "parts": {
+     "SariSari": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "SariSari_GlowWarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "SariSari_Sign": [
+      0.0,
+      -1.3700000047683716,
+      2.2699999809265137
+     ]
+    },
+    "size": [
+     3.5999999046325684,
+     3.9666390419006348,
+     3.0179569721221924
+    ],
+    "notes": {},
+    "tris": 776
+   },
+   "StationSign": {
+    "origin": [
+     68.04499816894531,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "StationSign",
+     "StationSign_GlowWhite",
+     "StationSign_Logo",
+     "StationSign_Prices"
+    ],
+    "parts": {
+     "StationSign": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "StationSign_GlowWhite": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "StationSign_Logo": [
+      0.0,
+      -0.27000001072883606,
+      4.599999904632568
+     ],
+     "StationSign_Prices": [
+      0.0,
+      -0.2199999988079071,
+      2.299999952316284
+     ]
+    },
+    "size": [
+     1.9500000476837158,
+     0.800000011920929,
+     6.5
+    ],
+    "notes": {},
+    "tris": 96
+   },
+   "House": {
+    "origin": [
+     75.0199966430664,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "House"
+    ],
+    "parts": {
+     "House": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     8.420000076293945,
+     8.689294815063477,
+     4.400000095367432
+    ],
+    "notes": {},
+    "tris": 328
+   },
+   "HouseNipa": {
+    "origin": [
+     83.84416198730469,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "HouseNipa"
+    ],
+    "parts": {
+     "HouseNipa": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     4.808326244354248,
+     4.8091630935668945,
+     5.4102606773376465
+    ],
+    "notes": {},
+    "tris": 264
+   }
+  },
+  "FuelPumps": {
+   "PumpIsland": {
+    "origin": [
+     5.710000038146973,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "PumpIsland"
+    ],
+    "parts": {
+     "PumpIsland": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.4199999570846558,
+     5.090000152587891,
+     1.0999999046325684
+    ],
+    "notes": {},
+    "tris": 252
+   },
+   "FuelPump": {
+    "origin": [
+     8.914999961853027,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "FuelPump",
+     "FuelPump_GlowRed",
+     "FuelPump_Display",
+     "FuelPump_DisplayBack",
+     "FuelPump_Nozzle"
+    ],
+    "parts": {
+     "FuelPump": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "FuelPump_GlowRed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "FuelPump_Display": [
+      0.0,
+      -0.2849999964237213,
+      1.25
+     ],
+     "FuelPump_DisplayBack": [
+      0.0,
+      0.2849999964237213,
+      1.25
+     ],
+     "FuelPump_Nozzle": [
+      0.5500001907348633,
+      -0.10000000149011612,
+      1.0
+     ]
+    },
+    "size": [
+     1.2247140407562256,
+     0.7020890712738037,
+     2.0399999618530273
+    ],
+    "notes": {},
+    "tris": 354
+   }
+  },
+  "Furniture": {
+   "CashierCounter": {
+    "origin": [
+     6.550000190734863,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "CashierCounter",
+     "CashierCounter_Glass_Glass"
+    ],
+    "parts": {
+     "CashierCounter": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "CashierCounter_Glass_Glass": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     3.0999999046325684,
+     2.200000047683716,
+     1.6200001239776611
+    ],
+    "notes": {},
+    "tris": 312
+   },
+   "CashRegister": {
+    "origin": [
+     10.300000190734863,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "CashRegister",
+     "CashRegister_GlowGreen"
+    ],
+    "parts": {
+     "CashRegister": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "CashRegister_GlowGreen": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.4000000059604645,
+     0.4000000059604645,
+     0.2800000011920929
+    ],
+    "notes": {},
+    "tris": 48
+   },
+   "CashierBell": {
+    "origin": [
+     12.557063102722168,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "CashierBell"
+    ],
+    "parts": {
+     "CashierBell": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.1141267791390419,
+     0.11999999731779099,
+     0.08375000208616257
+    ],
+    "notes": {},
+    "tris": 72
+   },
+   "ShelfStocked": {
+    "origin": [
+     15.614127159118652,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "ShelfStocked"
+    ],
+    "parts": {
+     "ShelfStocked": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.0,
+     0.699999988079071,
+     1.899999976158142
+    ],
+    "notes": {},
+    "tris": 1236
+   },
+   "WallShelf": {
+    "origin": [
+     19.614126205444336,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "WallShelf"
+    ],
+    "parts": {
+     "WallShelf": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.0,
+     0.4050000309944153,
+     1.7999999523162842
+    ],
+    "notes": {},
+    "tris": 876
+   },
+   "BeverageCooler": {
+    "origin": [
+     23.114126205444336,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "BeverageCooler",
+     "BeverageCooler_GlowWhite",
+     "BeverageCooler_Glass_Glass"
+    ],
+    "parts": {
+     "BeverageCooler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "BeverageCooler_GlowWhite": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "BeverageCooler_Glass_Glass": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.0,
+     0.7300000190734863,
+     2.200000047683716
+    ],
+    "notes": {},
+    "tris": 2172
+   },
+   "IceCreamFreezer": {
+    "origin": [
+     26.274126052856445,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "IceCreamFreezer",
+     "IceCreamFreezer_Glass_Glass"
+    ],
+    "parts": {
+     "IceCreamFreezer": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "IceCreamFreezer_Glass_Glass": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.3200000524520874,
+     0.7300000190734863,
+     0.85999995470047
+    ],
+    "notes": {},
+    "tris": 144
+   },
+   "MonoblocChair": {
+    "origin": [
+     29.184125900268555,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "MonoblocChair"
+    ],
+    "parts": {
+     "MonoblocChair": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.5,
+     0.5319951176643372,
+     0.8739407062530518
+    ],
+    "notes": {},
+    "tris": 192
+   },
+   "MonoblocChairRed": {
+    "origin": [
+     31.684125900268555,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "MonoblocChairRed"
+    ],
+    "parts": {
+     "MonoblocChairRed": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.5,
+     0.5319951176643372,
+     0.8739407062530518
+    ],
+    "notes": {},
+    "tris": 192
+   },
+   "MonoblocTable": {
+    "origin": [
+     34.38412857055664,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "MonoblocTable"
+    ],
+    "parts": {
+     "MonoblocTable": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.8999999761581421,
+     0.8999999761581421,
+     0.7299999594688416
+    ],
+    "notes": {},
+    "tris": 76
+   },
+   "WallClock": {
+    "origin": [
+     37.004127502441406,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "WallClock",
+     "WallClock_HourHand",
+     "WallClock_MinuteHand"
+    ],
+    "parts": {
+     "WallClock": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "WallClock_HourHand": [
+      0.0,
+      -0.03999999910593033,
+      0.0
+     ],
+     "WallClock_MinuteHand": [
+      0.0,
+      -0.04500000178813934,
+      0.0
+     ]
+    },
+    "size": [
+     0.3400000035762787,
+     0.07250001281499863,
+     0.3400000035762787
+    ],
+    "notes": {},
+    "tris": 256
+   },
+   "CCTVMonitor": {
+    "origin": [
+     39.38412857055664,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "CCTVMonitor",
+     "CCTVMonitor_GlowGreen",
+     "CCTVMonitor_Screen"
+    ],
+    "parts": {
+     "CCTVMonitor": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "CCTVMonitor_GlowGreen": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "CCTVMonitor_Screen": [
+      0.0,
+      -0.1550000011920929,
+      0.05999999865889549
+     ]
+    },
+    "size": [
+     0.41999998688697815,
+     0.5600000023841858,
+     0.36000001430511475
+    ],
+    "notes": {},
+    "tris": 60
+   },
+   "CCTVCamera": {
+    "origin": [
+     41.644126892089844,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "CCTVCamera",
+     "CCTVCamera_GlowRed"
+    ],
+    "parts": {
+     "CCTVCamera": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "CCTVCamera_GlowRed": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.10000000149011612,
+     0.3177221715450287,
+     0.16520991921424866
+    ],
+    "notes": {},
+    "tris": 80
+   },
+   "OldTV": {
+    "origin": [
+     43.984127044677734,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "OldTV",
+     "OldTV_Screen"
+    ],
+    "parts": {
+     "OldTV": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "OldTV_Screen": [
+      -0.060001373291015625,
+      -0.23499999940395355,
+      0.10000000149011612
+     ]
+    },
+    "size": [
+     0.5799999833106995,
+     0.6549999713897705,
+     1.209528923034668
+    ],
+    "notes": {},
+    "tris": 136
+   },
+   "Radio": {
+    "origin": [
+     46.46412658691406,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Radio",
+     "Radio_GlowRed"
+    ],
+    "parts": {
+     "Radio": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Radio_GlowRed": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.6687436699867249,
+     0.14699998497962952,
+     0.672827959060669
+    ],
+    "notes": {},
+    "tris": 200
+   },
+   "WaterDispenser": {
+    "origin": [
+     49.10287094116211,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "WaterDispenser"
+    ],
+    "parts": {
+     "WaterDispenser": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.3199999928474426,
+     0.38999998569488525,
+     1.409999966621399
+    ],
+    "notes": {},
+    "tris": 108
+   },
+   "CeilingFan": {
+    "origin": [
+     51.64064025878906,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "CeilingFan",
+     "CeilingFan_Blades"
+    ],
+    "parts": {
+     "CeilingFan": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "CeilingFan_Blades": [
+      0.0,
+      0.0,
+      -0.4699999988079071
+     ]
+    },
+    "size": [
+     1.0377705097198486,
+     1.1983141899108887,
+     0.49000000953674316
+    ],
+    "notes": {},
+    "tris": 108
+   },
+   "FluorescentLight": {
+    "origin": [
+     54.92564010620117,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "FluorescentLight",
+     "FluorescentLight_GlowWhite"
+    ],
+    "parts": {
+     "FluorescentLight": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "FluorescentLight_GlowWhite": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.25,
+     0.1599999964237213,
+     0.07999999821186066
+    ],
+    "notes": {},
+    "tris": 24
+   },
+   "LightSwitch": {
+    "origin": [
+     57.590641021728516,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "LightSwitch",
+     "LightSwitch_Toggle"
+    ],
+    "parts": {
+     "LightSwitch": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "LightSwitch_Toggle": [
+      0.0,
+      -0.012000000104308128,
+      0.0
+     ]
+    },
+    "size": [
+     0.07999999821186066,
+     0.027000000700354576,
+     0.11999999731779099
+    ],
+    "notes": {},
+    "tris": 24
+   },
+   "PaperSign": {
+    "origin": [
+     59.88064193725586,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "PaperSign"
+    ],
+    "parts": {
+     "PaperSign": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.5,
+     0.006000000052154064,
+     0.699999988079071
+    ],
+    "notes": {},
+    "tris": 12
+   },
+   "Poster": {
+    "origin": [
+     62.430641174316406,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Poster"
+    ],
+    "parts": {
+     "Poster": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.6000000238418579,
+     0.006000000052154064,
+     0.8500000238418579
+    ],
+    "notes": {},
+    "tris": 12
+   },
+   "BoxStack": {
+    "origin": [
+     65.0306396484375,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "BoxStack"
+    ],
+    "parts": {
+     "BoxStack": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.6626520752906799,
+     0.5251734256744385,
+     1.0799999237060547
+    ],
+    "notes": {},
+    "tris": 36
+   },
+   "TrashBin": {
+    "origin": [
+     67.68811798095703,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "TrashBin"
+    ],
+    "parts": {
+     "TrashBin": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.5896550416946411,
+     0.6200000047683716,
+     0.9800000190734863
+    ],
+    "notes": {},
+    "tris": 156
+   },
+   "FireExtinguisher": {
+    "origin": [
+     70.08294677734375,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "FireExtinguisher"
+    ],
+    "parts": {
+     "FireExtinguisher": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.2018859088420868,
+     0.22499999403953552,
+     0.6000000238418579
+    ],
+    "notes": {},
+    "tris": 100
+   },
+   "SandBucket": {
+    "origin": [
+     72.36483764648438,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "SandBucket"
+    ],
+    "parts": {
+     "SandBucket": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.36000001430511475,
+     0.36000001430511475,
+     0.30000001192092896
+    ],
+    "notes": {},
+    "tris": 56
+   },
+   "TrafficCone": {
+    "origin": [
+     74.73483276367188,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "TrafficCone"
+    ],
+    "parts": {
+     "TrafficCone": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.3799999952316284,
+     0.3799999952316284,
+     0.6899999380111694
+    ],
+    "notes": {},
+    "tris": 68
+   },
+   "BaldeTabo": {
+    "origin": [
+     77.11483764648438,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "BaldeTabo"
+    ],
+    "parts": {
+     "BaldeTabo": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.3799999952316284,
+     0.3799999952316284,
+     0.37021404504776
+    ],
+    "notes": {},
+    "tris": 96
+   },
+   "Toilet": {
+    "origin": [
+     79.52483367919922,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Toilet"
+    ],
+    "parts": {
+     "Toilet": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.4399999976158142,
+     0.602660059928894,
+     0.7899999618530273
+    ],
+    "notes": {},
+    "tris": 104
+   },
+   "Sink": {
+    "origin": [
+     81.99483489990234,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Sink"
+    ],
+    "parts": {
+     "Sink": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.5,
+     0.3799999952316284,
+     0.9800000190734863
+    ],
+    "notes": {},
+    "tris": 72
+   }
+  },
+  "Vehicles": {
+   "Tricycle": {
+    "origin": [
+     6.480000019073486,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Tricycle",
+     "Tricycle_GlowRed",
+     "Tricycle_Headlights_GlowYellow"
+    ],
+    "parts": {
+     "Tricycle": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Tricycle_GlowRed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Tricycle_Headlights_GlowYellow": [
+      0.0,
+      -0.949999988079071,
+      0.0
+     ]
+    },
+    "size": [
+     2.180000066757202,
+     2.1093878746032715,
+     2.2662954330444336
+    ],
+    "notes": {},
+    "tris": 608
+   },
+   "Motorcycle": {
+    "origin": [
+     9.529999732971191,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Motorcycle",
+     "Motorcycle_GlowRed"
+    ],
+    "parts": {
+     "Motorcycle": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Motorcycle_GlowRed": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.699999988079071,
+     1.8299999237060547,
+     1.0912866592407227
+    ],
+    "notes": {},
+    "tris": 280
+   }
+  },
+  "HorrorProps": {
+   "SantoNino": {
+    "origin": [
+     5.153559684753418,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "SantoNino"
+    ],
+    "parts": {
+     "SantoNino": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.2848644256591797,
+     0.2847723960876465,
+     0.6150000691413879
+    ],
+    "notes": {},
+    "tris": 268
+   },
+   "WoodenCross": {
+    "origin": [
+     7.559864521026611,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "WoodenCross"
+    ],
+    "parts": {
+     "WoodenCross": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.550000011920929,
+     0.07999999821186066,
+     1.2000000476837158
+    ],
+    "notes": {},
+    "tris": 36
+   },
+   "GraveCross": {
+    "origin": [
+     10.044595718383789,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "GraveCross"
+    ],
+    "parts": {
+     "GraveCross": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.41968435049057007,
+     0.30000001192092896,
+     1.0499999523162842
+    ],
+    "notes": {},
+    "tris": 60
+   },
+   "RoadAltar": {
+    "origin": [
+     12.584548950195312,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "RoadAltar",
+     "RoadAltar_Glass_Glass"
+    ],
+    "parts": {
+     "RoadAltar": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "RoadAltar_Glass_Glass": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.6600000262260437,
+     0.6050000190734863,
+     2.0299999713897705
+    ],
+    "notes": {},
+    "tris": 192
+   },
+   "WallAltar": {
+    "origin": [
+     15.274548530578613,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "WallAltar"
+    ],
+    "parts": {
+     "WallAltar": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.2100000381469727,
+     0.3050000071525574,
+     1.0799999237060547
+    ],
+    "notes": {},
+    "tris": 96
+   },
+   "Candle": {
+    "origin": [
+     18.16748046875,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Candle",
+     "Candle_Flame_GlowWarm"
+    ],
+    "parts": {
+     "Candle": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Candle_Flame_GlowWarm": [
+      0.0,
+      0.0,
+      0.14000000059604645
+     ]
+    },
+    "size": [
+     0.08586479723453522,
+     0.08166144043207169,
+     0.17399999499320984
+    ],
+    "notes": {},
+    "tris": 60
+   },
+   "PhotoFrame": {
+    "origin": [
+     20.34041404724121,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "PhotoFrame"
+    ],
+    "parts": {
+     "PhotoFrame": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.25999999046325684,
+     0.19328057765960693,
+     0.34535709023475647
+    ],
+    "notes": {},
+    "tris": 36
+   },
+   "BrokenMirror": {
+    "origin": [
+     22.720413208007812,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "BrokenMirror"
+    ],
+    "parts": {
+     "BrokenMirror": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.5,
+     0.02449999935925007,
+     0.6499999761581421
+    ],
+    "notes": {},
+    "tris": 24
+   },
+   "Newspapers": {
+    "origin": [
+     25.216951370239258,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Newspapers"
+    ],
+    "parts": {
+     "Newspapers": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.8545954823493958,
+     0.5155888199806213,
+     0.07699999213218689
+    ],
+    "notes": {},
+    "tris": 84
+   },
+   "WarningSign": {
+    "origin": [
+     28.22446060180664,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "WarningSign",
+     "WarningSign_Board"
+    ],
+    "parts": {
+     "WarningSign": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "WarningSign_Board": [
+      0.0,
+      -0.009999999776482582,
+      0.75
+     ]
+    },
+    "size": [
+     0.8276883959770203,
+     0.07000000029802322,
+     1.3201806545257568
+    ],
+    "notes": {},
+    "tris": 24
+   },
+   "Silhouette": {
+    "origin": [
+     30.912778854370117,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Silhouette"
+    ],
+    "parts": {
+     "Silhouette": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.5201616287231445,
+     0.3400000035762787,
+     2.026249885559082
+    ],
+    "notes": {},
+    "tris": 164
+   },
+   "WhiteLady": {
+    "origin": [
+     33.49285888671875,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "WhiteLady"
+    ],
+    "parts": {
+     "WhiteLady": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.6399999856948853,
+     0.6399999856948853,
+     1.7300000190734863
+    ],
+    "notes": {},
+    "tris": 164
+   },
+   "Customer": {
+    "origin": [
+     36.11785888671875,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Customer"
+    ],
+    "parts": {
+     "Customer": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.6100000143051147,
+     0.2900000214576721,
+     1.9299999475479126
+    ],
+    "notes": {},
+    "tris": 200
+   }
+  },
+  "Environment": {
+   "CoconutTreeA": {
+    "origin": [
+     6.166772365570068,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "CoconutTreeA"
+    ],
+    "parts": {
+     "CoconutTreeA": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     6.008912086486816,
+     5.960588455200195,
+     9.10646915435791
+    ],
+    "notes": {},
+    "tris": 776
+   },
+   "CoconutTreeB": {
+    "origin": [
+     18.116769790649414,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "CoconutTreeB"
+    ],
+    "parts": {
+     "CoconutTreeB": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     6.677678108215332,
+     6.151272773742676,
+     11.026579856872559
+    ],
+    "notes": {},
+    "tris": 776
+   },
+   "CoconutTreeC": {
+    "origin": [
+     21.9028263092041,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "CoconutTreeC"
+    ],
+    "parts": {
+     "CoconutTreeC": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     6.544580459594727,
+     5.9813232421875,
+     7.675729751586914
+    ],
+    "notes": {},
+    "tris": 776
+   },
+   "BananaTree": {
+    "origin": [
+     31.658987045288086,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "BananaTree"
+    ],
+    "parts": {
+     "BananaTree": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.780651330947876,
+     2.2482216358184814,
+     3.350498914718628
+    ],
+    "notes": {},
+    "tris": 692
+   },
+   "Bush": {
+    "origin": [
+     35.85385513305664,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Bush"
+    ],
+    "parts": {
+     "Bush": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.7084145545959473,
+     1.3944923877716064,
+     1.0191785097122192
+    ],
+    "notes": {},
+    "tris": 120
+   },
+   "TallGrass": {
+    "origin": [
+     39.73707580566406,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "TallGrass"
+    ],
+    "parts": {
+     "TallGrass": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.08819580078125,
+     2.0819592475891113,
+     1.2659610509872437
+    ],
+    "notes": {},
+    "tris": 52
+   },
+   "ForestTree": {
+    "origin": [
+     44.6451530456543,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "ForestTree"
+    ],
+    "parts": {
+     "ForestTree": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     4.626530170440674,
+     5.108095169067383,
+     7.432651042938232
+    ],
+    "notes": {},
+    "tris": 184
+   },
+   "ElectricPole": {
+    "origin": [
+     50.63496398925781,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "ElectricPole"
+    ],
+    "parts": {
+     "ElectricPole": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.4000000953674316,
+     0.3799999952316284,
+     9.0
+    ],
+    "notes": {},
+    "tris": 148
+   },
+   "ElectricPoleTransformer": {
+    "origin": [
+     55.03496170043945,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "ElectricPoleTransformer"
+    ],
+    "parts": {
+     "ElectricPoleTransformer": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.4000000953674316,
+     0.9200000166893005,
+     9.0
+    ],
+    "notes": {},
+    "tris": 192
+   },
+   "Streetlight": {
+    "origin": [
+     58.38496398925781,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Streetlight",
+     "Streetlight_Lamp_GlowWarm"
+    ],
+    "parts": {
+     "Streetlight": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Streetlight_Lamp_GlowWarm": [
+      0.0,
+      -1.75,
+      7.21999979019165
+     ]
+    },
+    "size": [
+     0.30000001192092896,
+     2.1499998569488525,
+     7.399999618530273
+    ],
+    "notes": {},
+    "tris": 64
+   },
+   "RoadSign": {
+    "origin": [
+     61.13496398925781,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "RoadSign",
+     "RoadSign_Panel"
+    ],
+    "parts": {
+     "RoadSign": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "RoadSign_Panel": [
+      0.0,
+      0.0,
+      1.7999999523162842
+     ]
+    },
+    "size": [
+     1.2000000476837158,
+     0.10500000417232513,
+     2.4000000953674316
+    ],
+    "notes": {},
+    "tris": 32
+   },
+   "RoadSignDiamond": {
+    "origin": [
+     64.15922546386719,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "RoadSignDiamond"
+    ],
+    "parts": {
+     "RoadSignDiamond": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.8485281467437744,
+     0.10950000584125519,
+     2.4242639541625977
+    ],
+    "notes": {},
+    "tris": 56
+   },
+   "ConcreteBarrier": {
+    "origin": [
+     67.58348846435547,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "ConcreteBarrier"
+    ],
+    "parts": {
+     "ConcreteBarrier": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.0,
+     0.6000000834465027,
+     0.800000011920929
+    ],
+    "notes": {},
+    "tris": 64
+   },
+   "DrainageCanal": {
+    "origin": [
+     72.58348846435547,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "DrainageCanal"
+    ],
+    "parts": {
+     "DrainageCanal": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     4.0,
+     1.209999918937683,
+     0.800000011920929
+    ],
+    "notes": {},
+    "tris": 96
+   },
+   "CanalCover": {
+    "origin": [
+     78.58348846435547,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "CanalCover"
+    ],
+    "parts": {
+     "CanalCover": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     4.0,
+     1.600000023841858,
+     0.15000000596046448
+    ],
+    "notes": {},
+    "tris": 12
+   },
+   "BlockFence": {
+    "origin": [
+     84.08348846435547,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "BlockFence"
+    ],
+    "parts": {
+     "BlockFence": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     3.1500000953674316,
+     0.30000001192092896,
+     1.7999999523162842
+    ],
+    "notes": {},
+    "tris": 60
+   },
+   "Bench": {
+    "origin": [
+     88.53349304199219,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Bench"
+    ],
+    "parts": {
+     "Bench": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.600000023841858,
+     0.4000000059604645,
+     0.4699999988079071
+    ],
+    "notes": {},
+    "tris": 36
+   },
+   "Rock": {
+    "origin": [
+     91.91486358642578,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Rock"
+    ],
+    "parts": {
+     "Rock": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.3497036695480347,
+     0.880511999130249,
+     0.6000000238418579
+    ],
+    "notes": {},
+    "tris": 40
+   }
+  }
+ }
+}

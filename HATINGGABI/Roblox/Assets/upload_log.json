@@ -1,0 +1,136 @@
+{
+ "note": "Open Cloud upload operations (creator userId 5409095544). assetId filled once each operation is done.",
+ "models": {
+  "Vehicles": {
+   "op": "4083e756-98b9-4755-a941-8508c86df685",
+   "assetId": "94724257781993"
+  },
+  "Buildings": {
+   "op": "a09eea15-d3dc-4387-a5d5-3b95f3ee50b3"
+  },
+  "FuelPumps": {
+   "op": "c41c2996-029f-4922-b452-0909c59df94d"
+  },
+  "Furniture": {
+   "op": "09d9a4d6-d7fb-4b92-8a5a-b469e8ab6a19"
+  },
+  "Environment": {
+   "op": "31a02397-3503-4ea9-8b7a-066c5e53cf9e"
+  },
+  "HorrorProps": {
+   "op": "3047472b-c5ce-4f06-94aa-bc222cc92785"
+  }
+ },
+ "audio": {
+  "crickets_loop": {
+   "op": "7b0cb019-f7f3-45ec-a9cf-2fd10bc74cff",
+   "assetId": "110682928415394"
+  },
+  "wind_trees_loop": {
+   "op": "46f8ce33-663e-4552-b827-ec02344c781b",
+   "assetId": "87262034507169"
+  },
+  "fluorescent_hum_loop": {
+   "op": "4a25e6b3-089b-481a-9895-0f1f5312692b",
+   "assetId": "116891230470000"
+  },
+  "fridge_hum_loop": {
+   "op": "84602881-7637-4b4e-b16e-942d9b96959a",
+   "assetId": "83167457865404"
+  },
+  "highway_distant_loop": {
+   "op": "9605b139-d3dd-4f3d-b329-c7ee6070f6c3",
+   "assetId": "74756142715003"
+  },
+  "tv_static_loop": {
+   "op": "f52e00de-2681-4338-b3df-2944891b65f4",
+   "assetId": "70563238686470"
+  },
+  "radio_static_loop": {
+   "op": "9215a8d8-17a2-421b-a9b4-e7cb5e413ed9",
+   "assetId": "72146017833135"
+  },
+  "horror_drone_loop": {
+   "op": "a0d200e7-9f59-41e8-9b00-39c84cb9c972",
+   "assetId": "78619803957041"
+  },
+  "electric_buzz_loop": {
+   "op": "4bdfc1c8-7315-4213-8955-11fac806c812",
+   "assetId": "133285100478825"
+  },
+  "door_creak": {
+   "op": "03d61277-d443-42d2-86f0-91e893f0938b",
+   "assetId": "88239230903245"
+  },
+  "door_chime": {
+   "op": "9ba5851f-e417-4dae-8233-35288a0eeba6",
+   "assetId": "134104747499289"
+  },
+  "door_glass_shut": {
+   "op": "1d240fb0-d3d6-4b9a-9d92-4162ab6f3352",
+   "assetId": "127690082748603"
+  },
+  "cashier_bell": {
+   "op": "8bfdfa26-8ab4-44f3-9616-81123083d65e",
+   "assetId": "103636925581042"
+  },
+  "switch_click": {
+   "op": "83a9a3e0-cd40-45ba-9b65-d30795286b77",
+   "assetId": "130000272596870"
+  },
+  "dog_bark_distant": {
+   "op": "94dcdc2a-6445-44c5-bb5a-3b2ff4068603",
+   "assetId": "113088123888227"
+  },
+  "motorcycle_passby": {
+   "op": "5c3c232f-7683-4e90-bfa5-c519471d89b7",
+   "assetId": "70545305550766"
+  },
+  "whisper": {
+   "op": "07a6700d-bdaf-42fb-a3d5-bde816466c5e",
+   "assetId": "113939742434684"
+  },
+  "radio_voice": {
+   "op": "37ff86df-1ac6-4488-9441-4f6a9a108cb5",
+   "assetId": "135550411203785"
+  },
+  "stinger_soft": {
+   "op": "79467c88-8242-4e92-877d-ac67c35123a8",
+   "assetId": "74207254964553"
+  },
+  "footstep_concrete": {
+   "op": "b3703be3-a3a7-4ec1-8ce2-1108cf456a58",
+   "assetId": "91790096969782"
+  },
+  "knock": {
+   "op": "ccea1cdf-ce61-43ae-8bc0-c6ffbf1f83fa",
+   "assetId": "121408217998959"
+  },
+  "knock_heavy": {
+   "op": "36a3a337-b4ac-433d-83d1-8f42558820c5",
+   "assetId": "76138857257960"
+  }
+ },
+ "images": {
+  "grain_a": {
+   "op": "0823926b-078b-43f9-8e15-2c972725c9e7",
+   "assetId": "106132882300877"
+  },
+  "grain_b": {
+   "op": "6eafa8bd-d242-4a0f-a787-372dda8e4be7",
+   "assetId": "134969727330611"
+  },
+  "grain_c": {
+   "op": "1042e900-50be-44bc-9220-12490ead2c58",
+   "assetId": "116252472670328"
+  },
+  "scanlines": {
+   "op": "c35d8c3b-6cef-48e4-8013-e8c38c8f25fe",
+   "assetId": "91817228732984"
+  },
+  "vignette": {
+   "op": "959e74f6-9c65-45de-be75-b2d3be220a74",
+   "assetId": "81028993726355"
+  }
+ }
+}

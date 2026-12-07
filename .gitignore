@@ -1,0 +1,6 @@
+*.blend1
+__pycache__/
+*.pyc
+backups/
+*.rbxl.lock
+*.rbxlx.lock

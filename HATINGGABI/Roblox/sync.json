@@ -1,0 +1,17 @@
+[
+ {"file": "Modules/Config.luau", "path": "ReplicatedStorage.Modules.Config", "class": "ModuleScript"},
+ {"file": "Modules/Util.luau", "path": "ReplicatedStorage.Modules.Util", "class": "ModuleScript"},
+ {"file": "Modules/HorrorLines.luau", "path": "ReplicatedStorage.Modules.HorrorLines", "class": "ModuleScript"},
+ {"file": "Scripts/Tools/WorldBuilder.luau", "path": "ServerStorage.HG_Tools.WorldBuilder", "class": "ModuleScript"},
+ {"file": "Scripts/Tools/AssetImporter.luau", "path": "ServerStorage.HG_Tools.AssetImporter", "class": "ModuleScript"},
+ {"file": "Scripts/Server/Interactions.server.luau", "path": "ServerScriptService.InteractionSystems.Interactions", "class": "Script"},
+ {"file": "Scripts/Server/ShiftManager.server.luau", "path": "ServerScriptService.GameSystems.ShiftManager", "class": "Script"},
+ {"file": "Scripts/Server/AtmosphereSystem.server.luau", "path": "ServerScriptService.GameSystems.AtmosphereSystem", "class": "Script"},
+ {"file": "Scripts/Server/HorrorDirector.server.luau", "path": "ServerScriptService.HorrorEvents.HorrorDirector", "class": "Script"},
+ {"file": "Scripts/Client/FirstPersonController.client.luau", "path": "StarterPlayer.StarterPlayerScripts.FirstPersonController", "class": "LocalScript"},
+ {"file": "Scripts/Client/HorrorClient.client.luau", "path": "StarterPlayer.StarterPlayerScripts.HorrorClient", "class": "LocalScript"},
+ {"file": "Scripts/Client/CCTVClient.client.luau", "path": "StarterPlayer.StarterPlayerScripts.CCTVClient", "class": "LocalScript"},
+ {"file": "Scripts/Client/WorldFXClient.client.luau", "path": "StarterPlayer.StarterPlayerScripts.WorldFXClient", "class": "LocalScript"},
+ {"file": "UI/GameUI.client.luau", "path": "StarterGui.GameUI.Controller", "class": "LocalScript"},
+ {"file": "UI/InteractionUI.client.luau", "path": "StarterGui.InteractionUI.Controller", "class": "LocalScript"}
+]
