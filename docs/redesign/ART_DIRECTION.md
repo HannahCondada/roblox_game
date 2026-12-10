@@ -114,3 +114,10 @@ R1, R4 and R6 don't depend on each other and could run in parallel sessions.
 - **Money (pesos, no penalties):** the customer pays what was dispensed, up to the amount requested. An overfill is not charged (a "LIBRE" line on the slip). A perfect fill earns a **tip** (⚙ ₱5–20). Takings add up per player in the attribute `J_ShiftPesos` and show on the slip and the HUD. Nothing is deducted yet, but the slip already has a "Bawas" (deductions) line, set to ₱0, so penalties can be added later.
 - **Patience:** the server sends a 0–1 value to clients through the pump attribute `CustomerPatience`, so the HUD can show it. The timers themselves stay the same.
 - **Anger without a penalty:** overfill or overflow sets the rider's mood to angry (shown in their lines and stamp). Section 9D's "impatient" treatment applies when patience runs out.
+
+### R2 status (built 2026-12-11, not playtested)
+
+- Tunables: `PumpStation.CFG` (FLOW_LPS 0.32, FLOW_RAMP 0.35, TOLERANCE 0.02, TIP 5–20); `CustomerProfiles` (`bikes` 4/5.5/10/12 L, `startLevel` 15–45 %, `fullTankChance` 0.2, the new lines).
+- The squeeze is the `PumpContext` InputContext, made by PumpClient: left mouse, gamepad RT, or the touch button PUMPIGA. "Done" is the tank prompt (E / X), which grades the fill.
+- The result goes to the Pumper as `"result"` on the Fuel remote (all slip fields) and to listeners as `FuelGraded` on `J_Forecourt`. Takings are in player attribute `J_ShiftPesos`, reset when a shift starts.
+- Spill sound is a slowed `tv_static_loop` stand-in. A real pouring sound needs generating and an upload (the user's OK).
