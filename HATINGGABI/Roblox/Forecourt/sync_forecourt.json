@@ -1,0 +1,11 @@
+[
+  { "file": "Forecourt/FuelTypes.luau", "path": "ReplicatedStorage.Modules.FuelTypes", "class": "ModuleScript" },
+  { "file": "Forecourt/ForecourtBuilder.luau", "path": "ServerStorage.HG_Tools.ForecourtBuilder", "class": "ModuleScript" },
+  { "file": "Forecourt/ForecourtService.server.luau", "path": "ServerScriptService.ForecourtSystems.ForecourtService", "class": "Script" },
+  { "file": "Forecourt/PumpStation.luau", "path": "ServerScriptService.ForecourtSystems.PumpStation", "class": "ModuleScript" },
+  { "file": "Forecourt/CustomerDirector.luau", "path": "ServerScriptService.ForecourtSystems.CustomerDirector", "class": "ModuleScript" },
+  { "file": "Forecourt/RiderCustomer.luau", "path": "ServerScriptService.ForecourtSystems.RiderCustomer", "class": "ModuleScript" },
+  { "file": "Forecourt/CustomerProfiles.luau", "path": "ServerScriptService.ForecourtSystems.CustomerProfiles", "class": "ModuleScript" },
+  { "file": "Forecourt/PumpClient.client.luau", "path": "StarterPlayer.StarterPlayerScripts.PumpClient", "class": "LocalScript" },
+  { "file": "UI/JUI.luau", "path": "ReplicatedStorage.Modules.JUI", "class": "ModuleScript" }
+]
