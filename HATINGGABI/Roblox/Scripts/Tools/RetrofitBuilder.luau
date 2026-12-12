@@ -2,6 +2,7 @@
 --
 --   require(game.ServerStorage.HG_Tools.RetrofitBuilder).build()    -- (re)build, safe to run again
 --   require(game.ServerStorage.HG_Tools.RetrofitBuilder).remove()   -- undo everything R4 did
+--   Both also run the R5 interior (HG_Tools.InteriorBuilder) when it is there, so one call covers R4 and R5.
 --
 -- Everything goes into Workspace.ConvenienceStore.Retrofit, so it can be removed in one step.
 -- Rules (docs/redesign/ART_DIRECTION.md section 5): the store models, positions, scripts, tags and attributes stay.
@@ -482,7 +483,16 @@ local function restorePaperSign()
 end
 
 -- ---------------------------------------------------------------- build / remove
+local function interior(): any?
+	local m = script.Parent:FindFirstChild("InteriorBuilder")
+	return m and require(m) :: any
+end
+
 function Builder.remove()
+	local r5 = interior()
+	if r5 then
+		r5.remove()
+	end
 	local cs = store()
 	local old = cs:FindFirstChild("Retrofit")
 	if old then
@@ -561,6 +571,10 @@ function Builder.build()
 	end
 	if props.TarpFrame then
 		tarp(paint, props.TarpFrame)
+	end
+	local r5 = interior()
+	if r5 then
+		r5.build(root)
 	end
 	root.Parent = cs
 	return root

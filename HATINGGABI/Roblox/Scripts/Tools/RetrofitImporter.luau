@@ -8,13 +8,14 @@
 -- attributes "N_<name>" in pivot-local studs ("*_size" notes are sizes in studs, X = width, Y = height).
 --
 --   require(game.ServerStorage.HG_Tools.RetrofitImporter).process(<inserted model>, <manifest json string>)
+--   R5: process(<inserted RF5_Interior model>, <manifest_interior.json>, "Interior") -> ServerStorage.JATOT_Interior
+--   (the R5 props are modelled in their own frames, so each pivot is the prop's own origin, not the store's)
 
 local ServerStorage = game:GetService("ServerStorage")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Modules.Config)
 
 local S = Config.STUDS_PER_M
-local CATEGORY = "Retrofit"
 
 local Importer = {}
 
@@ -35,9 +36,10 @@ local function findPart(root: Instance, name: string): BasePart?
 	return nil
 end
 
-function Importer.process(inserted: Instance, manifestJson: string)
+function Importer.process(inserted: Instance, manifestJson: string, category: string?)
+	local CATEGORY = category or "Retrofit"
 	local manifest = game:GetService("HttpService"):JSONDecode(manifestJson)
-	local entries = assert(manifest.categories[CATEGORY], "manifest has no Retrofit category")
+	local entries = assert(manifest.categories[CATEGORY], "manifest has no " .. CATEGORY .. " category")
 
 	local function marker(tag: string): BasePart
 		return assert(findPart(inserted, tag .. "_" .. CATEGORY), "marker " .. tag .. " missing")
@@ -56,8 +58,9 @@ function Importer.process(inserted: Instance, manifestJson: string)
 		return o + (ex * v[1] + ey * v[2] + ez * v[3]) * S
 	end
 
-	local root = ServerStorage:FindFirstChild("JATOT_Retrofit") or Instance.new("Folder")
-	root.Name = "JATOT_Retrofit"
+	local folderName = "JATOT_" .. CATEGORY
+	local root = ServerStorage:FindFirstChild(folderName) or Instance.new("Folder")
+	root.Name = folderName
 	root.Parent = ServerStorage
 
 	local report = { scaleFrom = cur, handedness = ex:Cross(ey):Dot(ez), assets = 0, missing = {}, untextured = {} }

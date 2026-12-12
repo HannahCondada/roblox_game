@@ -157,3 +157,27 @@ R1, R4 and R6 don't depend on each other and could run in parallel sessions.
   front window glass, still `Interact=Read` (old pivot in `R4_OrigPivot`). The WarningSign paper is untouched.
 - **Tool:** `ServerStorage.HG_Tools.RetrofitBuilder` — `.build()` rebuilds `Workspace.ConvenienceStore.Retrofit`,
   `.remove()` undoes all of the above.
+
+### R5 status (built 2026-12-12, not playtested by the user)
+
+- **2 AM check first:** in this place the night is set on the client by `StarterPlayerScripts.ShiftHUD`
+  (ClockTime 0.5, dark blue ambient) as soon as the player is at the station. `ShiftManager` and `HorrorDirector`
+  are disabled in JATOT mode. Before R5 the white tiles were the brightest thing in the room and the cooler glow barely showed.
+- **Blender:** 4 props in their own frames in `HATINGGABI/Blender/Retrofit/interior_assets.py` (build:
+  `build_interior.py`, about 3.1k tris in all, none over 1.3k). Uploaded once as asset **99876394097583** ("JATOT R5 Store
+  Interior"). `RetrofitImporter.process(model, manifest, "Interior")` makes the templates in `ServerStorage.JATOT_Interior`
+  (the manifest is kept in `ServerStorage.HG_Tools.InteriorManifest`).
+- **Props:** wood-grid shelf ends with chicken wire, sachet strips and a price card, on both ends of the 2 gondolas
+  (`ShelfEndWide`) and the 3 wall shelves (`ShelfEndNarrow`). Each end sits just outside the furthest stock item on that
+  end. A sachet line over the cashier counter, hung from the ceiling, and 2 pairs of candy jars on the counter top.
+- **Paint and floor:** dusty green wall band up to the window line with a mustard stripe and a soot skirting, grime under
+  the ceiling (thin skins on all 4 inner walls, door gaps left open). The 672 floor tiles became a worn oxide-red and cream
+  vinyl checker, scuffed along the walkways, with some stained tiles. The grout is darker. This is a colour and material change only, and the old
+  values are in `R5_OrigColor` / `R5_OrigMaterial`.
+- **Coca-Kola:** covered (not changed) by a hand-painted **Kola Tropa** panel 1 cm in front of `CashierCounter...SodaSign`.
+- **Lights:** the 3 cooler glow strips are recoloured slightly greener, with a soft PointLight behind each cooler's glass, and
+  there's a faint light in the freezer. One tube (back-west, over the coolers) flickers: a `J_FlickerTube` holder with its own light
+  (also tagged `HG_StoreLight`, so the switch turns it off). `StarterPlayerScripts.InteriorFXClient` stutters it every 4–11 s
+  with a short buzz, only while `StoreLightsOn`. With `HG_ReduceFlashing` the tube just stays dim instead of blinking.
+- **Tool:** `ServerStorage.HG_Tools.InteriorBuilder` — `.build()` / `.remove()`. `RetrofitBuilder.build()` / `.remove()`
+  call it too, so one call still covers R4 and R5.
