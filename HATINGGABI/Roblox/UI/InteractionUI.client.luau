@@ -28,6 +28,7 @@ dot.Size = UDim2.fromOffset(4, 4)
 dot.BackgroundColor3 = Color3.fromRGB(235, 235, 225)
 dot.BackgroundTransparency = 0.35
 dot.BorderSizePixel = 0
+dot.Visible = false -- no dot in the middle of the screen
 dot.Parent = gui
 local corner = Instance.new("UICorner")
 corner.CornerRadius = UDim.new(1, 0)
@@ -290,7 +291,6 @@ local function showDialogue(who: string, text: string, choices: { string }?): nu
 	dlg.Visible = false
 	player:SetAttribute("HG_Frozen", false)
 	UserInputService.MouseBehavior = prevMouse
-	UserInputService.MouseIconEnabled = false
 	busy = false
 	return result
 end
@@ -300,4 +300,13 @@ fn.Name = "ShowDialogue"
 fn.OnInvoke = showDialogue
 fn.Parent = gui
 
-UserInputService.MouseIconEnabled = false
+-- Keep the mouse cursor visible for PC/laptop players. Other scripts may
+-- briefly hide it (e.g. closing a menu); this puts it straight back.
+local function keepCursorVisible()
+	if UserInputService.MouseEnabled and not UserInputService.MouseIconEnabled and player:GetAttribute("J_MouseLocked") ~= true then
+		UserInputService.MouseIconEnabled = true
+	end
+end
+UserInputService:GetPropertyChangedSignal("MouseIconEnabled"):Connect(keepCursorVisible)
+UserInputService.LastInputTypeChanged:Connect(keepCursorVisible)
+keepCursorVisible()
