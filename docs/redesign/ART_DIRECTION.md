@@ -181,3 +181,32 @@ R1, R4 and R6 don't depend on each other and could run in parallel sessions.
   with a short buzz, only while `StoreLightsOn`. With `HG_ReduceFlashing` the tube just stays dim instead of blinking.
 - **Tool:** `ServerStorage.HG_Tools.InteriorBuilder` — `.build()` / `.remove()`. `RetrofitBuilder.build()` / `.remove()`
   call it too, so one call still covers R4 and R5.
+
+### R6 status (built 2026-12-12, not playtested by the user)
+
+- **Blender:** 5 props in their own frames in `HATINGGABI/Blender/Retrofit/forecourt_assets.py` (build:
+  `build_forecourt.py`, 1,266 tris in all, none over 610). Uploaded once as asset **84552669837491** ("JATOT R6 Forecourt").
+  `RetrofitImporter.process(model, manifest, "Forecourt")` makes the templates in `ServerStorage.JATOT_Forecourt`
+  (the manifest is kept in `ServerStorage.HG_Tools.ForecourtManifest`).
+- **Canopy:** a rounded box fascia (like ref 5) wraps the old canopy edge without touching it: oxide-red bottom band, cream
+  face, mustard lip, and a half sunburst in the middle of the front and back. The lettering is SurfaceGui: JATOT
+  GASOLINAHAN and BUKAS 24 ORAS on the front, SALAMAT PO! BALIK KAYO on the back, a slogan on both short sides. The teal glow
+  panels under the roof and the 6 canopy spotlights are now fluorescent white-green. 6 warm fascia lamps light the band at
+  night. The JATOT roof sign is raised 1.5 studs, because the lip covered its letters, and it has soot post extensions. Two hanging
+  boards over the island ends say BAWAL MANIGARILYO and PATAYIN ANG MAKINA.
+- **Pumps:** colour only. Oxide-red body with a light grime texture, cream header with oxide JATOT lettering, mustard stripe,
+  soot kick and bezel, charcoal base. A chrome two-window face (`PumpFace`) is fitted over each Screen. Behind the amber glass, the
+  `Display` SurfaceGui has a new layout: the top window shows BOMBA n, the state and the order; the lower windows show HALAGA ₱
+  (`Peso`) and LITRO (`Litre`). The old `Meter` label is hidden, not deleted. `PumpStation` fills `Peso`/`Litre` wherever it
+  updates the meter (they're optional, so a plain screen still works).
+- **Island:** a painted mustard ring with an oxide pinstripe around the island, worn through in a few places; oil stains under the
+  parked bikes and by the pump bases (the old flat rectangles are hidden); mustard bollards and kerb paint; petrol-blue
+  attendant stand.
+- **Price board:** a flip-tile board on mustard posts at the lot's front edge (-27, -86), angled toward the west entrance: PRESYO
+  NGAYON, the grade names and navy number tiles. The prices are read from `FuelTypes` at build time, so if the prices change, run
+  build() again. A small lamp under its GI cap lights it at night. All new lights are tagged `HG_CanopyLight`, so the station
+  switch turns them off.
+- **Checked:** daytime and 2 AM (ShiftHUD lighting) screenshots, and remove() → build() restores and rebuilds every value
+  (67 `R6_Orig*` attributes). `PumpStation` compiles. A live fill in Play mode hasn't been tested.
+- **Tool:** `ServerStorage.HG_Tools.ForecourtRetrofit` — `.build()` / `.remove()`; everything new is in
+  `Workspace.GasStation.R6_Forecourt`. If `ForecourtBuilder.build()` rebuilds the pumps, run `ForecourtRetrofit.build()` again.

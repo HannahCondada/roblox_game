@@ -249,6 +249,8 @@ function PumpStation.bind(model: Model)
 		state = display:FindFirstChild("State"),
 		main = display:FindFirstChild("Main"),
 		meter = display:FindFirstChild("Meter"),
+		peso = display:FindFirstChild("Peso"), -- R6 two-window face (ForecourtRetrofit); absent on the plain screen
+		litre = display:FindFirstChild("Litre"),
 	} or {}
 	self.nozzles = {}
 	for _, fuel in FuelTypes.list do
@@ -364,6 +366,12 @@ function PumpStation:refresh()
 	end
 	if L.meter then
 		L.meter.Text = string.format("₱ %.2f    %.3f L", self.pesos, self.litres)
+	end
+	if L.peso then
+		L.peso.Text = string.format("%.2f", self.pesos)
+	end
+	if L.litre then
+		L.litre.Text = string.format("%.3f", self.litres)
 	end
 	self:refreshPrompts()
 end
@@ -939,6 +947,12 @@ function PumpStation:pump(customer: any, n: any)
 			local L = self.labels
 			if L.meter then
 				L.meter.Text = string.format("₱ %.2f    %.3f L", self.pesos, self.litres)
+			end
+			if L.peso then
+				L.peso.Text = string.format("%.2f", self.pesos)
+			end
+			if L.litre then
+				L.litre.Text = string.format("%.3f", self.litres)
 			end
 			m:SetAttribute("FuelLitres", round2(f.dispensed * 10) / 10)
 			m:SetAttribute("FuelPesos", round2(self.pesos))
