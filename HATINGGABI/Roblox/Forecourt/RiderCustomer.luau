@@ -726,11 +726,11 @@ function Rider:spill(on: boolean, litres: number?)
 		e.Enabled = false
 		e.Parent = self.cap
 		self.spillFx = e
-		local snd = Util.makeSound("tv_static_loop", self.body, {
-			-- slowed static stands in for a pouring sound until a real one is uploaded
+		local snd = Util.makeSound("fuel_pour_loop", self.body, {
+			-- petrol glugging over the tank and splashing on the ground (R7, gen_audio_r7.py)
 			Looped = true,
-			Volume = 0.22,
-			PlaybackSpeed = 0.32,
+			Volume = 0.45,
+			RollOffMinDistance = 4,
 			RollOffMaxDistance = 30,
 		})
 		self.spillSound = snd

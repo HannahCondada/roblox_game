@@ -210,3 +210,47 @@ R1, R4 and R6 don't depend on each other and could run in parallel sessions.
   (67 `R6_Orig*` attributes). `PumpStation` compiles. A live fill in Play mode hasn't been tested.
 - **Tool:** `ServerStorage.HG_Tools.ForecourtRetrofit` — `.build()` / `.remove()`; everything new is in
   `Workspace.GasStation.R6_Forecourt`. If `ForecourtBuilder.build()` rebuilds the pumps, run `ForecourtRetrofit.build()` again.
+
+### R7 status (built 2026-12-12, not playtested by the user)
+
+- **The user's choices:** the wrong details run in a new client script (`WrongnessClient`), not `HorrorDirector`; the
+  fog and grade go in `ShiftHUD`; both a jeepney and a tricycle; new sounds generated and uploaded.
+- **Blender:** 5 props in their own frames in `HATINGGABI/Blender/Retrofit/surroundings_assets.py` (build:
+  `build_surroundings.py`, 4,234 tris in all, the biggest mesh is the jeepney at 1,458). Uploaded once as asset
+  **98295509615320** ("JATOT R7 Surroundings"). Templates are in `ServerStorage.JATOT_Surroundings` (manifest kept in
+  `ServerStorage.HG_Tools.SurroundingsManifest`).
+- **Props:** a parked jeepney on the west side (chrome hood with two horse silhouettes, cream body with stripes,
+  route board BAYAN · PALENGKE · SAN ISIDRO, "Mahal ko si Inay" on the sides); a new tricycle by the store's west corner
+  (SAN ISIDRO TODA · 27). The rough HATINGGABI tricycle is in `ServerStorage.R7_Backup`, and its `Interact` attribute
+  moved to the new one, so "Suriin" still works. A kerosene booth on the east edge (GAAS · KEROSENE, SARADO NA PO, a lit
+  tube on the station switch, a drum with a hand pump). A pista tarp on bamboo poles near the east entrance, with the
+  kapitan's face scratched off. Three service poles (west entrance, east entrance, store's east corner), each with
+  kWh meters and a tangle of coiled drop wire; BAWAL UMIHI DITO is painted on the store pole.
+- **Wires:** 17 Beams: road poles → entrance poles → store pole (two spans over the forecourt), 5 tangled drops from
+  the store pole to the store roof, 2 from the east pole to the booth.
+- **Sounds** (`HATINGGABI/Roblox/Sounds/gen_audio_r7.py`, all approved): `transformer_hum_loop` 92964815366120
+  (road transformer and store pole), `fuel_pour_loop` 119227721309554 (now the overflow sound in `Rider:spill`, in
+  place of the slowed static), `tuko_call` 77606194588621, `dog_howl_distant` 91251959256619, `water_drip`
+  74140923360591.
+- **2 AM grade** (`ShiftHUD`): low, faintly green fog and a muted green tint on `AnalogGrade`. "Dread" = 0 before
+  prologue scene 3, 1 from scene 3, and 1 + `J_Threat` in the lockdown (max 4). Each step adds a little fog and green
+  and takes away a little colour, over 12 s. LobbyZone still removes Atmosphere and AnalogGrade in the lobby.
+- **Wrong details** (`StarterPlayerScripts.WrongnessClient`, all local): one at a time, none at dread 0, then every
+  110–170 s at dread 1 down to 45–80 s at dread 4, never in the first 60 s at the station.
+  - *light:* a `J_WrongLight` (restroom outside lamp, sari-sari bulb, house window, the two entrance streetlights) goes
+    out while off screen, stays out until looked at for 2 s, and comes back the next time you look away.
+  - *poster:* the missing-person poster shows the player's own headshot and name ("HULING KITA: DITO, 2:00 AM") while
+    unseen, and goes back once it has been seen.
+  - *puddle:* a `J_WrongPuddle` out in the open reflects a warm lamp that isn't there, and drips.
+  - *rider (dread 2+):* when a parked customer's bike leaves, the rider can stay sitting in the air at that spot.
+    They vanish once seen and looked away from, or fade out if the player walks within 9 studs.
+  - *tuko:* a gecko calls from the trees every 60–140 s (normal night life). From dread 3, some calls come from inside
+    the store. *howl:* a distant dog may howl when the threat goes up.
+  - `HG_ReduceFlashing`: lights fade back on instead of snapping. Debug (`Config.J.DEBUG`): set workspace
+    `J_Wrong` = `light` / `poster` / `puddle` / `rider` / `tuko` / `tuko_inside` / `howl`.
+- **Checked in Play mode** (with run attributes set by hand, not a real run): grade at dread 3; light out → seen →
+  back on; poster swap; puddle reflection; rider copy with a stand-in rig; tuko and howl. No console errors. Not
+  checked: a real customer leaving, and the full prologue → lockdown progression.
+- **Tool:** `ServerStorage.HG_Tools.SurroundingsRetrofit` — `.build()` / `.remove()`; everything new is in
+  `Workspace.R7_Surroundings`, plus the tricycle in `Workspace.Vehicles` (attribute `R7`). A copy of the source is in
+  `HATINGGABI/Roblox/Scripts/Tools/`.

@@ -6,7 +6,9 @@ Config.STUDS_PER_M = 3.3 -- Blender metres -> studs. R15 (~5.2 studs) reads as ~
 
 -- Player
 Config.WALK_SPEED = 9
-Config.SPRINT_SPEED = 14
+Config.SPRINT_SPEED = 17
+Config.LOBBY_WALK_SPEED = 16
+Config.LOBBY_SPRINT_SPEED = 21 -- no stamina in the lobby
 Config.STAMINA_SECONDS = 5
 Config.FIELD_OF_VIEW = 70
 Config.INTERACT_DISTANCE = 7
@@ -44,6 +46,12 @@ Config.Sounds = {
 	footstep_concrete = "rbxassetid://91790096969782",
 	knock = "rbxassetid://121408217998959",
 	knock_heavy = "rbxassetid://76138857257960",
+	-- JATOT R7 (HATINGGABI/Roblox/Sounds/gen_audio_r7.py)
+	transformer_hum_loop = "rbxassetid://92964815366120",
+	fuel_pour_loop = "rbxassetid://119227721309554",
+	tuko_call = "rbxassetid://77606194588621",
+	dog_howl_distant = "rbxassetid://91251959256619",
+	water_drip = "rbxassetid://74140923360591",
 }
 
 Config.Images = {
@@ -68,6 +76,63 @@ function Config.image(name: string): string
 		return id
 	end
 	return ""
+end
+
+-- ======================================================================================
+-- JATOT
+-- ======================================================================================
+
+-- Which game runs in this place.
+--   "JATOT"      : the new prologue (PrologueDirector). The HATINGGABI shift and horror loop stay off.
+--   "HATINGGABI" : the original solo night shift (ShiftManager + HorrorDirector + the intro cinematic).
+Config.GAME_MODE = "JATOT"
+
+Config.J = {
+	MAX_PLAYERS = 4,
+	-- seconds per prologue scene (JATOT_Planning.md section 4). The run must fit in 10:00.
+	SCENE_BUDGET = {
+		[1] = 60, -- The text
+		[2] = 90, -- The ride
+		[3] = 150, -- Reunion
+		[4] = 150, -- Orientation
+		[5] = 120, -- The owner
+	},
+	SCENE_NAMES = { "The text", "The ride", "Reunion", "Orientation", "The owner" },
+	SCENE_TIMEOUT_GRACE = 5, -- seconds after the budget before a scene is forced to end
+	DEBUG = true, -- allows J_JumpToScene and other debug attributes. false for release.
+	DEBUG_FAST = false, -- scales every scene budget by 0.1 for quick testing
+
+	-- Lobby and parties. The place holds many players; each run is one party of 1..PARTY_SIZE.
+	-- Live servers teleport a party to a reserved server; Studio runs the party in the same server.
+	PARTY_SIZE = 4,
+	ROLE_AUTO_ASSIGN = 60, -- seconds after the first pick before unpicked members get a random free role
+	PARTY_ARRIVE_WAIT = 20, -- reserved server: seconds to wait for the whole party before starting
+	RECONNECT_SECONDS = 180, -- a dropped player's role is held this long
+	CHAPTER = 1, -- current chapter content
+
+	-- Survival (all balance numbers live in Modules/SurvivalTuning)
+	SURVIVAL_ENABLED = true,
+	CHAPTER_ONE_ENABLED = true,
+}
+
+-- Game pass ids. 0 = not created yet (the purchase buttons stay hidden).
+-- The user creates these on the Creator Dashboard; see docs/launch-checklist.md.
+Config.Passes = {
+	Supporter = 0, -- cosmetic bundle + name-tag badge
+	ChapterPass = 0, -- unlocks Chapter 2+ (Chapter 1 is free)
+	FriendPass = 0, -- the party leader owns it: the whole party can play paid chapters
+}
+
+function Config.isJatot(): boolean
+	return Config.GAME_MODE == "JATOT"
+end
+
+function Config.sceneBudget(scene: number): number
+	local b = Config.J.SCENE_BUDGET[scene] or 60
+	if Config.J.DEBUG_FAST then
+		b *= 0.1
+	end
+	return b
 end
 
 return Config
