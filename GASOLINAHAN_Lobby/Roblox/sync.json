@@ -1,0 +1,11 @@
+[
+ {"file": "Shared/LobbyConfig.luau", "path": "ReplicatedStorage.LobbyShared.LobbyConfig", "class": "ModuleScript"},
+ {"file": "Server/GroupRegistry.luau", "path": "ServerScriptService.LobbySystems.GroupRegistry", "class": "ModuleScript"},
+ {"file": "Server/SessionTeleporter.luau", "path": "ServerScriptService.LobbySystems.SessionTeleporter", "class": "ModuleScript"},
+ {"file": "Server/TerminalDisplay.luau", "path": "ServerScriptService.LobbySystems.TerminalDisplay", "class": "ModuleScript"},
+ {"file": "Server/MatchmakingService.server.luau", "path": "ServerScriptService.LobbySystems.MatchmakingService", "class": "Script"},
+ {"file": "Client/LobbyClient.client.luau", "path": "StarterPlayer.StarterPlayerScripts.LobbyClient", "class": "LocalScript"},
+ {"file": "Client/LobbyAtmosphere.client.luau", "path": "StarterPlayer.StarterPlayerScripts.LobbyAtmosphere", "class": "LocalScript"},
+ {"file": "Tools/LobbyBuilder.luau", "path": "ServerStorage.LobbyTools.LobbyBuilder", "class": "ModuleScript"},
+ {"file": "Tools/LobbyAssetImporter.luau", "path": "ServerStorage.LobbyTools.LobbyAssetImporter", "class": "ModuleScript"}
+]

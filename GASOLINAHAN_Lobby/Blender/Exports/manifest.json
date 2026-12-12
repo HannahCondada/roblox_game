@@ -1,0 +1,769 @@
+{
+ "unit": "metre",
+ "front": "-Y",
+ "categories": {
+  "Lobby": {
+   "RegistrationTerminal": {
+    "origin": [
+     5.699999809265137,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "RegistrationTerminal",
+     "RegistrationTerminal_GlowGreen",
+     "RegistrationTerminal_Screen"
+    ],
+    "parts": {
+     "RegistrationTerminal": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "RegistrationTerminal_GlowGreen": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "RegistrationTerminal_Screen": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.399999976158142,
+     0.8400000333786011,
+     1.2871226072311401
+    ],
+    "notes": {
+     "screen": [
+      -0.12,
+      -0.2,
+      1.0
+     ],
+     "prompt": [
+      -0.12,
+      -0.35,
+      1.0
+     ]
+    },
+    "tris": 336
+   },
+   "RegistrationHall": {
+    "origin": [
+     16.600000381469727,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "RegistrationHall",
+     "RegistrationHall_Tubes_GlowWhite",
+     "RegistrationHall_SignFace"
+    ],
+    "parts": {
+     "RegistrationHall": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "RegistrationHall_Tubes_GlowWhite": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "RegistrationHall_SignFace": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     16.399999618530273,
+     6.839807987213135,
+     4.349999904632568
+    ],
+    "notes": {
+     "tube1": [
+      -6,
+      0.4,
+      3.1
+     ],
+     "tube2": [
+      -2,
+      0.4,
+      3.1
+     ],
+     "tube3": [
+      2,
+      0.4,
+      3.1
+     ],
+     "tube4": [
+      6,
+      0.4,
+      3.1
+     ],
+     "sign": [
+      0,
+      -2.89,
+      3.85
+     ],
+     "bay1": [
+      -6,
+      1.75,
+      0.15
+     ],
+     "bay2": [
+      -2,
+      1.75,
+      0.15
+     ],
+     "bay3": [
+      2,
+      1.75,
+      0.15
+     ],
+     "bay4": [
+      6,
+      1.75,
+      0.15
+     ]
+    },
+    "tris": 444
+   },
+   "BulletinBoard": {
+    "origin": [
+     28.25,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "BulletinBoard",
+     "BulletinBoard_Face"
+    ],
+    "parts": {
+     "BulletinBoard": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "BulletinBoard_Face": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.9000000953674316,
+     0.4994693994522095,
+     2.4208850860595703
+    ],
+    "notes": {
+     "face": [
+      -0.05,
+      -0.06,
+      1.5
+     ]
+    },
+    "tris": 204
+   },
+   "WaitingShed": {
+    "origin": [
+     34.0,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "WaitingShed",
+     "WaitingShed_Fascia"
+    ],
+    "parts": {
+     "WaitingShed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "WaitingShed_Fascia": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     4.599999904632568,
+     2.8254663944244385,
+     2.87617564201355
+    ],
+    "notes": {
+     "fascia": [
+      0,
+      -1.44,
+      2.64
+     ]
+    },
+    "tris": 156
+   },
+   "AbandonedCanopy": {
+    "origin": [
+     44.5,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "AbandonedCanopy",
+     "AbandonedCanopy_Fascia"
+    ],
+    "parts": {
+     "AbandonedCanopy": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "AbandonedCanopy_Fascia": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     12.399999618530273,
+     8.225000381469727,
+     5.59999942779541
+    ],
+    "notes": {
+     "fascia": [
+      0,
+      -4.12,
+      5.15
+     ],
+     "lamp": [
+      -2.0,
+      1.5,
+      4.9
+     ]
+    },
+    "tris": 270
+   },
+   "PricePylon": {
+    "origin": [
+     53.89999771118164,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "PricePylon",
+     "PricePylon_Face"
+    ],
+    "parts": {
+     "PricePylon": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "PricePylon_Face": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.4000000953674316,
+     0.800000011920929,
+     7.0
+    ],
+    "notes": {
+     "face": [
+      0,
+      -0.19,
+      6.55
+     ]
+    },
+    "tris": 84
+   },
+   "SariSariStore": {
+    "origin": [
+     59.89999771118164,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "SariSariStore",
+     "SariSariStore_Sign",
+     "SariSariStore_Bulb_GlowWarm"
+    ],
+    "parts": {
+     "SariSariStore": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "SariSariStore_Sign": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "SariSariStore_Bulb_GlowWarm": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     5.599999904632568,
+     5.6761474609375,
+     4.380343914031982
+    ],
+    "notes": {
+     "sign": [
+      0,
+      -2.14,
+      3.65
+     ],
+     "bulb": [
+      0,
+      -2.7,
+      2.15
+     ]
+    },
+    "tris": 508
+   },
+   "JeepneyWreck": {
+    "origin": [
+     65.6803970336914,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "JeepneyWreck",
+     "JeepneyWreck_Panel"
+    ],
+    "parts": {
+     "JeepneyWreck": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "JeepneyWreck_Panel": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.104114294052124,
+     6.359999656677246,
+     2.5690996646881104
+    ],
+    "notes": {
+     "panel": [
+      -1.0,
+      1.0,
+      1.85
+     ]
+    },
+    "tris": 624
+   },
+   "SedanWreck": {
+    "origin": [
+     69.7191162109375,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "SedanWreck"
+    ],
+    "parts": {
+     "SedanWreck": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.8949999809265137,
+     4.242993354797363,
+     1.766013503074646
+    ],
+    "notes": {},
+    "tris": 200
+   },
+   "Tricycle": {
+    "origin": [
+     74.14911651611328,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Tricycle"
+    ],
+    "parts": {
+     "Tricycle": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.1500000953674316,
+     2.0999999046325684,
+     2.0453169345855713
+    ],
+    "notes": {},
+    "tris": 368
+   },
+   "UtilityPole": {
+    "origin": [
+     77.94911193847656,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "UtilityPole"
+    ],
+    "parts": {
+     "UtilityPole": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.200000047683716,
+     0.9186804294586182,
+     9.5
+    ],
+    "notes": {
+     "w1": [
+      -0.95,
+      0,
+      8.9
+     ],
+     "w2": [
+      0,
+      0,
+      8.9
+     ],
+     "w3": [
+      0.95,
+      0,
+      8.9
+     ]
+    },
+    "tris": 220
+   },
+   "StreetLight": {
+    "origin": [
+     81.22411346435547,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "StreetLight",
+     "StreetLight_Lamp_GlowOrange"
+    ],
+    "parts": {
+     "StreetLight": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "StreetLight_Lamp_GlowOrange": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.3499999940395355,
+     2.8500001430511475,
+     7.647459983825684
+    ],
+    "notes": {
+     "lamp": [
+      0,
+      -2.4,
+      7.3
+     ]
+    },
+    "tris": 78
+   },
+   "KmPost": {
+    "origin": [
+     83.57911682128906,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "KmPost",
+     "KmPost_Face"
+    ],
+    "parts": {
+     "KmPost": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "KmPost_Face": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.36000001430511475,
+     0.19499999284744263,
+     0.8999999761581421
+    ],
+    "notes": {
+     "face": [
+      0,
+      -0.1,
+      0.4
+     ]
+    },
+    "tris": 36
+   },
+   "RoadSign": {
+    "origin": [
+     86.45911407470703,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "RoadSign",
+     "RoadSign_Face"
+    ],
+    "parts": {
+     "RoadSign": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "RoadSign_Face": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.399999976158142,
+     0.08999999612569809,
+     2.9000000953674316
+    ],
+    "notes": {
+     "face": [
+      0,
+      -0.03,
+      2.5
+     ]
+    },
+    "tris": 44
+   },
+   "BambooFence": {
+    "origin": [
+     91.20911407470703,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "BambooFence"
+    ],
+    "parts": {
+     "BambooFence": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     4.099999904632568,
+     0.27832740545272827,
+     1.7640008926391602
+    ],
+    "notes": {},
+    "tris": 224
+   },
+   "Debris": {
+    "origin": [
+     96.80257415771484,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Debris"
+    ],
+    "parts": {
+     "Debris": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     3.415550947189331,
+     1.3501337766647339,
+     0.9099999666213989
+    ],
+    "notes": {},
+    "tris": 304
+   },
+   "BaleteTree": {
+    "origin": [
+     107.56490325927734,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "BaleteTree"
+    ],
+    "parts": {
+     "BaleteTree": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     13.715469360351562,
+     13.272993087768555,
+     15.583718299865723
+    ],
+    "notes": {},
+    "tris": 1704
+   },
+   "RoadsideShrine": {
+    "origin": [
+     116.9901351928711,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "RoadsideShrine",
+     "RoadsideShrine_Flames_GlowWarm"
+    ],
+    "parts": {
+     "RoadsideShrine": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "RoadsideShrine_Flames_GlowWarm": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.2000000476837158,
+     0.8500000238418579,
+     2.3499999046325684
+    ],
+    "notes": {
+     "flame": [
+      0,
+      -0.35,
+      0.95
+     ]
+    },
+    "tris": 312
+   },
+   "Watcher": {
+    "origin": [
+     119.9101333618164,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Watcher"
+    ],
+    "parts": {
+     "Watcher": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.6399999856948853,
+     0.6399999856948853,
+     2.569499969482422
+    ],
+    "notes": {},
+    "tris": 152
+   },
+   "CoconutA": {
+    "origin": [
+     122.44651794433594,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "CoconutA"
+    ],
+    "parts": {
+     "CoconutA": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     5.997929573059082,
+     6.879226207733154,
+     9.553337097167969
+    ],
+    "notes": {},
+    "tris": 776
+   },
+   "CoconutB": {
+    "origin": [
+     135.7096710205078,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "CoconutB"
+    ],
+    "parts": {
+     "CoconutB": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     6.162421226501465,
+     5.370541095733643,
+     11.422417640686035
+    ],
+    "notes": {},
+    "tris": 776
+   },
+   "BananaClump": {
+    "origin": [
+     139.85107421875,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "BananaClump"
+    ],
+    "parts": {
+     "BananaClump": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     3.4175491333007812,
+     3.078200340270996,
+     3.115431785583496
+    ],
+    "notes": {},
+    "tris": 896
+   }
+  }
+ }
+}
