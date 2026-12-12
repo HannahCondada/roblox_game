@@ -4,6 +4,8 @@
  {"file": "Modules/HorrorLines.luau", "path": "ReplicatedStorage.Modules.HorrorLines", "class": "ModuleScript"},
  {"file": "Scripts/Tools/WorldBuilder.luau", "path": "ServerStorage.HG_Tools.WorldBuilder", "class": "ModuleScript"},
  {"file": "Scripts/Tools/AssetImporter.luau", "path": "ServerStorage.HG_Tools.AssetImporter", "class": "ModuleScript"},
+ {"file": "Scripts/Tools/RetrofitImporter.luau", "path": "ServerStorage.HG_Tools.RetrofitImporter", "class": "ModuleScript"},
+ {"file": "Scripts/Tools/RetrofitBuilder.luau", "path": "ServerStorage.HG_Tools.RetrofitBuilder", "class": "ModuleScript"},
  {"file": "Scripts/Server/Interactions.server.luau", "path": "ServerScriptService.InteractionSystems.Interactions", "class": "Script"},
  {"file": "Scripts/Server/ShiftManager.server.luau", "path": "ServerScriptService.GameSystems.ShiftManager", "class": "Script"},
  {"file": "Scripts/Server/AtmosphereSystem.server.luau", "path": "ServerScriptService.GameSystems.AtmosphereSystem", "class": "Script"},

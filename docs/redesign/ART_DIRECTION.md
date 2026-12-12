@@ -139,3 +139,21 @@ R1, R4 and R6 don't depend on each other and could run in parallel sessions.
   `CustomerLineAt` while a bike is parked. Riders say a `hurry` line at 50 % patience and an `annoyed` line at 20 %
   (`CustomerProfiles`). `PumpStation:customerLeftImpatient` sends `"left"` and fires `CustomerImpatient`.
   The result now carries the rider's `mood`. Patience timers are unchanged (they still pause while being served).
+
+### R4 status (built 2026-12-12, not playtested)
+
+- **Blender:** 10 props modelled in the store's own frame in `HATINGGABI/Blender/Retrofit/retrofit_assets.py`
+  (build: `build_retrofit.py`, about 4.8k tris in all). Uploaded once as asset **99063933110408** ("JATOT R4 Store
+  Retrofit"). `RetrofitImporter` turns it into templates in `ServerStorage.JATOT_Retrofit` (the manifest is kept in
+  `ServerStorage.HG_Tools.RetrofitManifest`, so the import can run again without the local server).
+- **Props:** GI-sheet awning (rust and grey sheets, mustard fascia, gutter, downpipe), sari-sari window on the east
+  pillar (red frame, chicken wire, jars and sachets, ledge, sign), Kola Tropa board (west wall), hanging no-smoking plate,
+  LOAD/YELO/KAPE/PAN pillar sign, Lakas 3-in-1 Kape tarp (east skin), bunting, plastic stools, ice cooler, drain gutter.
+- **Paint:** cream over an oxide-red band with a mustard pinstripe and a soot skirting, as thin skin parts on the front,
+  west and back walls. EastWallSkin is only recoloured (old colours in attribute `R4_OrigColor`). All lettering is
+  SurfaceGui text, so R7 can change it.
+- **Replaced / moved:** `RustyAwning` is in `ServerStorage.R4_Backup`. The missing-person poster
+  (`Decorations.PaperSign`, `Line=MissingPoster`) was under the new sari-sari window: it is now on the outside of the
+  front window glass, still `Interact=Read` (old pivot in `R4_OrigPivot`). The WarningSign paper is untouched.
+- **Tool:** `ServerStorage.HG_Tools.RetrofitBuilder` — `.build()` rebuilds `Workspace.ConvenienceStore.Retrofit`,
+  `.remove()` undoes all of the above.
