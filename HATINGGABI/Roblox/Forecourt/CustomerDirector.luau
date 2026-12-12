@@ -243,8 +243,18 @@ end
 
 local function say(c: any, kind: string, ...)
 	local line = Profiles.line(c.profile, kind, rng)
-	if line and c.rider and c.rider.rig then
-		c.rider:say(string.format(line, ...), 4)
+	local text = line and string.format(line, ...)
+	if text and c.rider and c.rider.rig then
+		c.rider:say(text, 4)
+	end
+	-- R3: the Pumper's HUD shows the rider's mood and last line from the pump they are at
+	local pump = c.pump
+	if pump and pump.customer == c then
+		pump.model:SetAttribute("CustomerMood", c.mood or "calm")
+		if text then
+			pump.model:SetAttribute("CustomerLine", text)
+			pump.model:SetAttribute("CustomerLineAt", workspace:GetServerTimeNow())
+		end
 	end
 end
 
@@ -388,6 +398,7 @@ local function runCustomer(c: any, my: number)
 
 	-- wait for service (patience only runs while nobody is serving). The pump shows it as CustomerPatience 0..1.
 	local waited = 0
+	local warned = 0 -- R3: 1 = said "hurry" (patience under half), 2 = said "annoyed" (under a fifth)
 	pump.model:SetAttribute("CustomerPatience", 1)
 	while not c.leaving and my == token do
 		task.wait(0.5)
@@ -396,9 +407,19 @@ local function runCustomer(c: any, my: number)
 		if idle then
 			waited += 0.5
 			hook(c, "onWaiting", waited)
+			local left = 1 - waited / math.max(1, limit)
+			if warned < 1 and left <= 0.5 then
+				warned = 1
+				say(c, "hurry")
+			elseif warned < 2 and left <= 0.2 then
+				warned = 2
+				c.mood = c.mood == "angry" and "angry" or "annoyed"
+				say(c, "annoyed")
+			end
 			if waited > limit then
-				say(c, "impatient")
 				c.mood = "angry"
+				say(c, "impatient")
+				pump:customerLeftImpatient(c)
 				leave(c, "impatient")
 			end
 		end

@@ -18,12 +18,17 @@
 --
 -- Remote ReplicatedStorage.RemoteEvents.Fuel
 --   server -> client  "choose" {pump}  |  "wrong" {pump, chosen}  |  "close" {pump}  |  "result" {gradeResult}
+--                     "left" {pump, fuel, price, requestedPesos, requestedLitres, full, bike}  (R3: the customer gave
+--                     up waiting at this pump; the Pumper's client prints a torn "UMALIS" slip)
 --   client -> server  "select", pumpIndex, fuelId  |  "cancel", pumpIndex  |  "hold", pumpIndex, bool
 --
 -- Pump model attributes while a customer is at it (for the HUD):
 --   ReqFuel, ReqPesos (0 = full tank), ReqFull, ReqLitres, TankCap, TankStart, BikeKind,
 --   FuelLitres, FuelPesos, TankLevel, Spilled, Flow (0..1), FuelProgress (dispensed / requested),
 --   CustomerPatience (0..1, set by CustomerDirector), LastGrade
+-- From the moment the bike parks until it leaves (R3 waiting tickets and HUD):
+--   WaitFuel, WaitPesos (0 = full tank), WaitFull, WaitBike, CustomerMood ("calm" | "annoyed" | "angry"),
+--   CustomerLine (the last thing the rider said), CustomerLineAt (workspace:GetServerTimeNow() when said)
 --
 -- Customer objects (CustomerDirector / RiderCustomer) give the pump:
 --   customer.request = { fuel = "Premium", amount = 150 | nil, full = bool }, customer.tank = { kind, capacity, level },
@@ -434,6 +439,13 @@ function PumpStation:customerParked(customer: any)
 		return
 	end
 	self:setState(S.Occupied)
+	local m = self.model
+	local req = customer.request or {}
+	m:SetAttribute("WaitFuel", req.fuel)
+	m:SetAttribute("WaitPesos", req.amount or 0)
+	m:SetAttribute("WaitFull", req.full == true)
+	m:SetAttribute("WaitBike", customer.tank and customer.tank.kind or nil)
+	m:SetAttribute("CustomerMood", customer.mood or "calm")
 	if customer.cap then
 		local tp = prompt(customer.cap, "TankPrompt")
 		tp.MaxActivationDistance = 5.5
@@ -450,6 +462,34 @@ function PumpStation:customerParked(customer: any)
 	end)
 end
 
+local WAIT_ATTRS = {
+	"CustomerPatience", "WaitFuel", "WaitPesos", "WaitFull", "WaitBike", "CustomerMood", "CustomerLine", "CustomerLineAt",
+}
+
+-- the customer gave up waiting here (R3). The Pumper's client prints a torn "UMALIS" slip.
+function PumpStation:customerLeftImpatient(customer: any)
+	if self.customer ~= customer then
+		return
+	end
+	local req = customer.request or {}
+	local def = req.fuel and FuelTypes.get(req.fuel)
+	local price = def and def.price or 0
+	local data = {
+		pump = self.index,
+		fuel = req.fuel,
+		price = price,
+		requestedPesos = req.amount or 0,
+		requestedLitres = (price > 0 and req.amount) and round2(req.amount / price) or 0,
+		full = req.full == true,
+		bike = customer.tank and customer.tank.kind or "Motor",
+	}
+	local p = self.operator or Run.playerFor(FuelTypes.PUMPER_ROLE)
+	if p and p.Parent then
+		Fuel:FireClient(p, "left", data)
+	end
+	fire("CustomerImpatient", data)
+end
+
 -- the customer drove off (served, impatient, or removed)
 function PumpStation:customerGone(customer: any)
 	if self.customer ~= customer then
@@ -460,7 +500,9 @@ function PumpStation:customerGone(customer: any)
 		self.fill.holding = false
 	end
 	self:clearHud()
-	self.model:SetAttribute("CustomerPatience", nil)
+	for _, a in WAIT_ATTRS do
+		self.model:SetAttribute(a, nil)
+	end
 	if self.tankPrompt then
 		self.tankPrompt:Destroy()
 		self.tankPrompt = nil
@@ -975,6 +1017,7 @@ function PumpStation:grade(p: Player?): any
 		deduction = deduction,
 		earned = earned,
 		patience = self.model:GetAttribute("CustomerPatience"),
+		mood = customer.mood or "calm",
 	}
 	f.result = result
 	self.pesos = f.dispensed * f.price

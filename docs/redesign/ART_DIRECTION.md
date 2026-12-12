@@ -121,3 +121,21 @@ R1, R4 and R6 don't depend on each other and could run in parallel sessions.
 - The squeeze is the `PumpContext` InputContext, made by PumpClient: left mouse, gamepad RT, or the touch button PUMPIGA. "Done" is the tank prompt (E / X), which grades the fill.
 - The result goes to the Pumper as `"result"` on the Fuel remote (all slip fields) and to listeners as `FuelGraded` on `J_Forecourt`. Takings are in player attribute `J_ShiftPesos`, reset when a shift starts.
 - Spill sound is a slowed `tv_static_loop` stand-in. A real pouring sound needs generating and an upload (the user's OK).
+
+### R3 status (built 2026-12-12, not playtested)
+
+- **Blender:** not needed. R3 is screen UI only; every piece is drawn by JUI. Blender work starts with R4.
+- **Waiting tickets** (top right, one per pump with a customer waiting): grade and request, the rider's mood, the
+  patience bar (pulses below 15 %) and the rider's last line. Hidden for the pump the player is fuelling.
+- **Fuelling HUD** (`FuelHUD`, bottom centre, replaces the R2 readout): dial for litres pumped (mustard target index,
+  oxide arc past +2 %), tank sight glass (`JUI.sightGlass`: level, grey start line, mustard target line, hatched
+  overfill zone), PUNO/FULL lamp, flow lamp, peso and litre counters, request and bike, estimated pay and shift total,
+  patience bar and mood, the rider's lines, and warnings (umaapaw, sobra, malapit nang umapaw, sakto, malapit na,
+  naiinip). Below 15 % patience the dial glass flickers. Glitches only while something is wrong, once per 6–10 s.
+- **Transaction slip** (right): prints on `"result"` with stamps SALAMAT / KULANG / SOBRA / UMAPAW (SOBRA and UMAPAW
+  glitch; an overfill prints a negative "LIBRE" line). When a waiting customer gives up, the server sends `"left"`
+  and the slip prints UMALIS and is torn off.
+- **Server:** the pump publishes `WaitFuel`, `WaitPesos`, `WaitFull`, `WaitBike`, `CustomerMood`, `CustomerLine`,
+  `CustomerLineAt` while a bike is parked. Riders say a `hurry` line at 50 % patience and an `annoyed` line at 20 %
+  (`CustomerProfiles`). `PumpStation:customerLeftImpatient` sends `"left"` and fires `CustomerImpatient`.
+  The result now carries the rider's `mood`. Patience timers are unchanged (they still pause while being served).

@@ -8,7 +8,7 @@
 -- themselves, because an instance value beats the style. They only set layout and live values
 -- (bar fill, needle angle, lamp colour). To restyle the whole game, edit buildSheet() below.
 --
--- Pieces:  mount, panel, text, button, bar, dial, lamp, slip
+-- Pieces:  mount, panel, text, button, bar, dial, sightGlass, lamp, slip
 -- Motion:  show, hide, glitch, alarm, flicker, roll
 -- Helpers: C (palette), Grade, Font, patienceColor, scaled
 
@@ -597,14 +597,16 @@ end
 
 -- ---------------------------------------------------------------- dial
 -- A round analog gauge with amber glass and a red needle (sweep 270°).
---   dial:set(v, instant?)   dial:zone(a, b, color)   dial.readout (TextLabel)
+--   dial:set(v, instant?)   dial:zone(a, b, color)   dial:marker(v, color) -> Frame   dial.readout (TextLabel)
 export type Dial = {
 	frame: Frame,
 	readout: TextLabel,
 	caption: TextLabel,
 	set: (Dial, number, boolean?) -> (),
 	zone: (Dial, number, number, Color3) -> (),
+	marker: (Dial, number, Color3?) -> Frame,
 	max: number,
+	face: Frame,
 }
 
 local Dial = {}
@@ -635,6 +637,22 @@ function Dial:zone(a: number, b: number, c: Color3)
 			t.Size = UDim2.fromOffset(3, t.Size.Y.Offset)
 		end
 	end
+end
+
+-- a painted index on the rim at value v (the target line on the dial)
+function Dial:marker(v: number, c: Color3?): Frame
+	local a = math.rad(angleFor(self, v))
+	local rr = self.radius - 6
+	return new("Frame", {
+		Name = "Marker",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0.5, rr * math.sin(a), 0.5, -rr * math.cos(a)),
+		Size = UDim2.fromOffset(4, 16),
+		Rotation = math.deg(a),
+		BackgroundColor3 = c or JUI.C.Mustard,
+		BorderSizePixel = 0,
+		ZIndex = 5,
+	}, self.face)
 end
 
 function JUI.dial(parent: Instance, o: { [string]: any }): Dial
@@ -786,10 +804,137 @@ function JUI.dial(parent: Instance, o: { [string]: any }): Dial
 		caption = caption,
 		ticks = ticks,
 		max = max,
+		radius = r,
 		fmt = o.format or "%.2f",
 	}, Dial) :: any
 	self:set(0, true)
 	return self
+end
+
+-- ---------------------------------------------------------------- sight glass
+-- A vertical tank gauge: a brass-framed glass tube that fills from the bottom, ticks every 10 %.
+-- Values are fractions of the tank (0 = empty, 1 = brim).
+--   glass:set(k, instant?)  glass:color(c)  glass:marker(k, color) -> Frame  glass:zone(a, b, color) -> Frame
+local Glass = {}
+Glass.__index = Glass
+
+function Glass:set(k: number, instant: boolean?)
+	local goal = UDim2.fromScale(1, math.clamp(k, 0, 1))
+	if instant then
+		self.fill.Size = goal
+	else
+		TweenService:Create(self.fill, JUI.Motion.Value, { Size = goal }):Play()
+	end
+end
+
+function Glass:color(c: Color3)
+	self.fill.BackgroundColor3 = c
+end
+
+-- a line across the glass that pokes out on both sides (target, starting level)
+function Glass:marker(k: number, c: Color3?): Frame
+	local t = self.frame
+	return new("Frame", {
+		Name = "Marker",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(
+			t.Position.X.Scale + t.Size.X.Scale * 0.5,
+			t.Position.X.Offset + t.Size.X.Offset * 0.5,
+			t.Position.Y.Scale + t.Size.Y.Scale * (1 - math.clamp(k, 0, 1)),
+			t.Position.Y.Offset + t.Size.Y.Offset * (1 - math.clamp(k, 0, 1))
+		),
+		Size = UDim2.new(t.Size.X.Scale, t.Size.X.Offset + 10, 0, 2),
+		BackgroundColor3 = c or JUI.C.Mustard,
+		BorderSizePixel = 0,
+		ZIndex = 6,
+	}, t.Parent)
+end
+
+-- a hatched band between two levels (the overfill zone)
+function Glass:zone(a: number, b: number, c: Color3?): Frame
+	a, b = math.clamp(a, 0, 1), math.clamp(b, 0, 1)
+	local z = new("Frame", {
+		Name = "Zone",
+		AnchorPoint = Vector2.new(0, 1),
+		Position = UDim2.fromScale(0, 1 - a),
+		Size = UDim2.fromScale(1, math.max(0, b - a)),
+		BackgroundColor3 = c or JUI.C.Oxide,
+		BackgroundTransparency = 0.6,
+		BorderSizePixel = 0,
+		ClipsDescendants = true,
+		ZIndex = 4,
+	}, self.frame)
+	for i = 0, 24 do
+		new("Frame", {
+			Name = "Hatch",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 0, i * 8),
+			Size = UDim2.new(3, 0, 0, 2),
+			Rotation = -35,
+			BackgroundColor3 = Color3.new(0, 0, 0),
+			BackgroundTransparency = 0.6,
+			BorderSizePixel = 0,
+			ZIndex = 4,
+		}, z)
+	end
+	return z
+end
+
+function JUI.sightGlass(parent: Instance, o: { [string]: any }): any
+	local tube = new("Frame", {
+		Name = o.name or "SightGlass",
+		AnchorPoint = o.anchor or Vector2.new(0, 0),
+		Position = o.position or UDim2.new(),
+		Size = o.size or UDim2.fromOffset(28, 140),
+		ClipsDescendants = true,
+		ZIndex = 2,
+	}, parent)
+	tag(tube, "JTrack")
+	new("UIStroke", { Color = JUI.C.Mustard, Thickness = 2, Transparency = 0.25, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, tube)
+	local fill = new("Frame", {
+		Name = "Fill",
+		AnchorPoint = Vector2.new(0, 1),
+		Position = UDim2.fromScale(0, 1),
+		Size = UDim2.fromScale(1, 0),
+		BackgroundColor3 = o.color or JUI.C.Amber,
+		BorderSizePixel = 0,
+		ZIndex = 3,
+	}, tube)
+	new("UIGradient", { -- a round tube: bright in the middle, dark at the walls
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, rgb(120, 120, 120)),
+			ColorSequenceKeypoint.new(0.4, rgb(255, 255, 255)),
+			ColorSequenceKeypoint.new(1, rgb(110, 110, 110)),
+		}),
+	}, fill)
+	new("Frame", { -- the meniscus, a lighter skin on top of the fuel
+		Name = "Meniscus",
+		Size = UDim2.new(1, 0, 0, 2),
+		BackgroundColor3 = Color3.new(1, 1, 1),
+		BackgroundTransparency = 0.55,
+		BorderSizePixel = 0,
+		ZIndex = 3,
+	}, fill)
+	for i = 1, 9 do
+		local t = new("Frame", {
+			Name = "Tick",
+			AnchorPoint = Vector2.new(1, 0.5),
+			Position = UDim2.fromScale(1, 1 - i / 10),
+			Size = UDim2.new(i == 5 and 0.5 or 0.3, 0, 0, 1),
+			ZIndex = 5,
+		}, tube)
+		tag(t, "JTick")
+	end
+	new("Frame", { -- glare down the glass
+		Name = "Glare",
+		Position = UDim2.new(0.2, 0, 0, 3),
+		Size = UDim2.new(0, 3, 1, -6),
+		BackgroundColor3 = Color3.new(1, 1, 1),
+		BackgroundTransparency = 0.82,
+		BorderSizePixel = 0,
+		ZIndex = 6,
+	}, tube)
+	return setmetatable({ frame = tube, fill = fill }, Glass) :: any
 end
 
 -- ---------------------------------------------------------------- lamp

@@ -4,8 +4,10 @@
 --  * Fuel panel: Unleaded / Premium / Regular buttons when the server says "choose" (JUI terminal style,
 --    ReplicatedStorage.Modules.JUI). A wrong pick flashes the header red and tears the panel once.
 --  * Hoses: every hose beam sags between the pump and its nozzle, wherever the nozzle is.
---  * Fuelling readout at the bottom of the screen while your pump is running, and the squeeze: fuel flows only
---    while the Pumper holds it (InputContext "PumpContext": left mouse, gamepad RT, touch button PUMPIGA).
+--  * R3: waiting tickets (top right), the fuelling HUD (bottom centre: dial, tank sight glass, FULL lamp, patience,
+--    estimated pay, the rider's lines, warnings) and the printed transaction slip (right).
+--  * The squeeze: fuel flows only while the Pumper holds it (InputContext "PumpContext": left mouse, gamepad RT,
+--    touch button PUMPIGA).
 -- Works with StreamingEnabled: pumps and bikes are picked up through CollectionService as they stream in.
 
 local Players = game:GetService("Players")
@@ -193,96 +195,523 @@ end
 player:GetAttributeChangedSignal("J_Role"):Connect(checkPanel)
 player:GetAttributeChangedSignal("J_InRun"):Connect(checkPanel)
 
--- ---------------------------------------------------------------- fuelling readout + manual squeeze
--- R2: fuel flows only while the squeeze is held (mouse button, gamepad RT, or the touch button).
--- The readout shows the request, the tank and the live meter from the pump's attributes.
--- R3 replaces this panel with the full fuelling HUD (dial, tank sight glass, patience, slip).
+-- ---------------------------------------------------------------- R3: fuelling HUD, waiting tickets, transaction slip
+-- * Waiting tickets (top right): one per pump with a customer waiting: the request, the rider's mood, the patience
+--   bar (green -> yellow -> orange -> red, pulsing below 15 %) and what the rider last said.
+-- * Fuelling HUD (bottom centre) while this player runs a fill: the dial (litres pumped, mustard target index,
+--   oxide overfill arc), the tank sight glass (level, starting level, target line, hatched overfill zone), the
+--   FULL lamp, patience, estimated pay, the rider's lines and warnings.
+-- * Transaction slip (right): printed when the fill is graded ("result") or torn off when the customer gives up
+--   ("left"). Stamps: SALAMAT, KULANG, SOBRA, UMAPAW, UMALIS.
+-- Glitches only when something is wrong (over, spilling, patience critical), at most once every 6-10 s per panel.
 local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
 
-local rd = JUI.panel(gui, {
-	name = "FuelReadout",
-	size = UDim2.fromOffset(430, 176),
+local TOL = 0.02 -- the server's PumpStation.CFG.TOLERANCE (±2 % counts as perfect)
+local PAPER_MUSTARD = Color3.fromRGB(150, 104, 20) -- mustard dark enough to read on the slip paper
+
+local MOOD = {
+	calm = { "Kalmado [Calm]", C.Fluoro },
+	annoyed = { "Inis [Annoyed]", C.Mustard },
+	angry = { "Galit [Angry]", C.Oxide },
+}
+
+local function fuelDef(id: any): any
+	return typeof(id) == "string" and FuelTypes.get(id) or nil
+end
+
+local function peso(x: number): string
+	return string.format("₱%.2f", x)
+end
+
+-- the rider's last line, if it was said in the last few seconds
+local function recentLine(m: Instance, within: number): string?
+	local line = m:GetAttribute("CustomerLine")
+	local at = m:GetAttribute("CustomerLineAt")
+	if typeof(line) == "string" and typeof(at) == "number" and workspace:GetServerTimeNow() - at < within then
+		return line
+	end
+	return nil
+end
+
+-- 0..1, one slow breath every 1.2 s (critical patience)
+local function breath(): number
+	return 0.5 + 0.5 * math.sin(os.clock() * 2 * math.pi / 1.2)
+end
+
+-- a glitch only while something is wrong, then a 6-10 s rest
+local nextGlitch: { [Instance]: number } = {}
+local function maybeGlitch(root: CanvasGroup)
+	local now = os.clock()
+	if now < (nextGlitch[root] or 0) then
+		return
+	end
+	nextGlitch[root] = now + 6 + math.random() * 4
+	JUI.glitch(root, true)
+end
+
+-- ---------------------------------------------------------------- fuelling HUD
+local hud = JUI.panel(gui, {
+	name = "FuelHUD",
+	size = UDim2.fromOffset(560, 280),
 	position = UDim2.new(0.5, 0, 1, -96),
 	title = "NAGKAKARGA  ·  FUELING",
 	serial = "BOMBA",
 })
+
+-- left: the dial and the sight glass (rebuilt for every fill, since their scales depend on the request)
+local gauges = JUI.new("Frame", {
+	Name = "Gauges",
+	Size = UDim2.fromOffset(210, 160),
+	BackgroundTransparency = 1,
+	ZIndex = 2,
+}, hud.body)
+JUI.text(hud.body, "JDim", "NAKARGA [PUMPED]", {
+	Name = "DialLabel",
+	Position = UDim2.fromOffset(0, 164),
+	Size = UDim2.fromOffset(150, 16),
+	TextXAlignment = Enum.TextXAlignment.Center,
+	ZIndex = 3,
+})
+JUI.text(hud.body, "JDim", "TANGKE", {
+	Name = "GlassLabel",
+	Position = UDim2.fromOffset(152, 164),
+	Size = UDim2.fromOffset(58, 16),
+	TextXAlignment = Enum.TextXAlignment.Center,
+	ZIndex = 3,
+})
+local fullLamp = JUI.lamp(hud.body, {
+	name = "FullLamp",
+	position = UDim2.fromOffset(165, 196),
+	size = 11,
+	color = C.Amber,
+})
+JUI.text(hud.body, "JDim", "PUNO [FULL]", {
+	Name = "FullLabel",
+	Position = UDim2.fromOffset(175, 188),
+	Size = UDim2.fromOffset(60, 16),
+	ZIndex = 3,
+})
+
+-- right: the readouts
+local info = JUI.new("Frame", {
+	Name = "Info",
+	Position = UDim2.fromOffset(226, 0),
+	Size = UDim2.new(1, -226, 1, 0),
+	BackgroundTransparency = 1,
+	ZIndex = 2,
+}, hud.body)
 local gradeCap = JUI.new("Frame", {
 	Name = "GradeCap",
 	Size = UDim2.fromOffset(6, 44),
 	BackgroundColor3 = C.Concrete,
 	BorderSizePixel = 0,
 	ZIndex = 3,
-}, rd.body)
-local gradeLabel = JUI.text(rd.body, "JTitle", "—", {
+}, info)
+local gradeLabel = JUI.text(info, "JTitle", "—", {
 	Name = "Grade",
 	Position = UDim2.fromOffset(14, -2),
 	Size = UDim2.new(0.5, -14, 0, 26),
 	ZIndex = 3,
 })
-local gradePrice = JUI.text(rd.body, "JDim", "", {
+local gradePrice = JUI.text(info, "JDim", "", {
 	Name = "Price",
 	Position = UDim2.fromOffset(14, 24),
-	Size = UDim2.new(0.5, -14, 0, 16),
+	Size = UDim2.new(0.55, -14, 0, 16),
 	ZIndex = 3,
 })
-local pesoLabel = JUI.text(rd.body, "JNum", "₱ 0.00", {
+local pesoLabel = JUI.text(info, "JNum", "₱ 0.00", {
 	Name = "Pesos",
 	AnchorPoint = Vector2.new(1, 0),
 	Position = UDim2.new(1, 0, 0, -4),
-	Size = UDim2.new(0.55, 0, 0, 30),
+	Size = UDim2.new(0.5, 0, 0, 30),
 	TextXAlignment = Enum.TextXAlignment.Right,
 	TextSize = 28,
 	ZIndex = 3,
 })
-local litreLabel = JUI.text(rd.body, "JNum", "0.000 L", {
+local litreLabel = JUI.text(info, "JNum", "0.000 L", {
 	Name = "Litres",
 	AnchorPoint = Vector2.new(1, 0),
 	Position = UDim2.new(1, 0, 0, 26),
-	Size = UDim2.new(0.55, 0, 0, 16),
+	Size = UDim2.new(0.45, 0, 0, 16),
 	TextXAlignment = Enum.TextXAlignment.Right,
 	TextColor3 = C.Cream,
 	TextSize = 14,
 	ZIndex = 3,
 })
-local reqLabel = JUI.text(rd.body, "JText", "", {
+local reqLabel = JUI.text(info, "JText", "", {
 	Name = "Request",
-	Position = UDim2.fromOffset(0, 50),
-	Size = UDim2.new(0.55, 0, 0, 18),
+	Position = UDim2.fromOffset(0, 48),
+	Size = UDim2.new(0.62, 0, 0, 18),
 	TextSize = 15,
 	ZIndex = 3,
 })
-local tankLabel = JUI.text(rd.body, "JDim", "", {
+local tankLabel = JUI.text(info, "JDim", "", {
 	Name = "Tank",
 	AnchorPoint = Vector2.new(1, 0),
-	Position = UDim2.new(1, 0, 0, 51),
+	Position = UDim2.new(1, 0, 0, 50),
+	Size = UDim2.new(0.38, 0, 0, 16),
+	TextXAlignment = Enum.TextXAlignment.Right,
+	ZIndex = 3,
+})
+local estLabel = JUI.text(info, "JDim", "", {
+	Name = "Estimate",
+	Position = UDim2.fromOffset(0, 68),
+	Size = UDim2.new(1, 0, 0, 16),
+	ZIndex = 3,
+})
+JUI.text(info, "JDim", "PASENSYA [PATIENCE]", {
+	Name = "PatienceLabel",
+	Position = UDim2.fromOffset(0, 88),
+	Size = UDim2.new(0.55, 0, 0, 16),
+	ZIndex = 3,
+})
+local moodLabel = JUI.text(info, "JDim", "", {
+	Name = "Mood",
+	AnchorPoint = Vector2.new(1, 0),
+	Position = UDim2.new(1, 0, 0, 88),
 	Size = UDim2.new(0.45, 0, 0, 16),
 	TextXAlignment = Enum.TextXAlignment.Right,
 	ZIndex = 3,
 })
--- the bar runs to 125 % of the request: the mustard line is the target, the hatched end is too much
-local SCALE = 1.25
-local bar = JUI.bar(rd.body, {
-	name = "Progress",
-	position = UDim2.fromOffset(0, 76),
-	size = UDim2.new(1, 0, 0, 14),
-	color = C.Amber,
+local patienceBar = JUI.bar(info, {
+	name = "Patience",
+	position = UDim2.fromOffset(0, 106),
+	size = UDim2.new(1, 0, 0, 12),
+	color = JUI.patienceColor(1),
 })
-bar:zone((1 + 0.02) / SCALE, 1, C.Oxide)
-bar:marker(1 / SCALE, C.Mustard)
-local flowLamp = JUI.lamp(rd.body, {
+local quoteLabel = JUI.text(info, "JText", "", {
+	Name = "Quote",
+	Position = UDim2.fromOffset(0, 124),
+	Size = UDim2.new(1, 0, 0, 36),
+	TextSize = 14,
+	TextYAlignment = Enum.TextYAlignment.Top,
+	TextTruncate = Enum.TextTruncate.AtEnd,
+	ZIndex = 3,
+})
+local warnLabel = JUI.text(info, "JText", "", {
+	Name = "Warning",
+	Position = UDim2.fromOffset(0, 162),
+	Size = UDim2.new(1, 0, 0, 18),
+	TextSize = 15,
+	TextTruncate = Enum.TextTruncate.AtEnd,
+	ZIndex = 3,
+})
+local flowLamp = JUI.lamp(info, {
 	name = "FlowLamp",
-	position = UDim2.fromOffset(5, 111),
+	position = UDim2.fromOffset(5, 192),
 	size = 10,
 	color = C.Fluoro,
 })
-local hint = JUI.text(rd.body, "JDim", "", {
+local hint = JUI.text(info, "JDim", "", {
 	Name = "Hint",
-	Position = UDim2.fromOffset(18, 103),
-	Size = UDim2.new(1, -18, 0, 16),
+	Position = UDim2.fromOffset(18, 184),
+	Size = UDim2.new(1, -18, 0, 32),
+	TextYAlignment = Enum.TextYAlignment.Top,
 	ZIndex = 3,
 })
 
--- touch: a big push button beside the readout (shown only on touch screens while pumping)
+local dial: any = nil
+local glass: any = nil
+local builtFor: string? = nil
+
+-- a round dial scale a little past the request: max litres and the number of numbered ticks
+local function niceMax(v: number): (number, number)
+	for _, s in { { 2, 4 }, { 3, 3 }, { 4, 4 }, { 5, 5 }, { 6, 6 }, { 8, 4 }, { 10, 5 }, { 12, 6 }, { 15, 5 }, { 20, 4 }, { 25, 5 }, { 30, 6 } } do
+		if v <= s[1] then
+			return s[1], s[2]
+		end
+	end
+	return math.ceil(v / 10) * 10, 5
+end
+
+local function buildGauges(target: number, start: number, cap: number, full: boolean)
+	gauges:ClearAllChildren()
+	local max, majors = niceMax(math.max(target * (full and 1.1 or 1.3), 1))
+	dial = JUI.dial(gauges, {
+		name = "Dial",
+		position = UDim2.fromOffset(0, 6),
+		size = 150,
+		max = max,
+		majors = majors,
+		caption = "LITRO",
+		format = "%.3f",
+	})
+	if not full then
+		dial:zone(target * (1 + TOL), max, C.Oxide)
+	end
+	dial:marker(target, C.Mustard)
+	glass = JUI.sightGlass(gauges, {
+		name = "Tank",
+		position = UDim2.fromOffset(166, 6),
+		size = UDim2.fromOffset(30, 150),
+	})
+	if cap > 0 then
+		if not full then
+			local over = (start + target * (1 + TOL)) / cap
+			if over < 1 then
+				glass:zone(over, 1, C.Oxide)
+			end
+		end
+		glass:marker(start / cap, C.Concrete) -- what was already in the tank
+		glass:marker(math.min(1, (start + target) / cap), C.Mustard) -- where the request ends
+		glass:set(start / cap, true)
+	end
+end
+
+-- ---------------------------------------------------------------- waiting tickets
+local tickets: { [Instance]: any } = {}
+
+local function ticketFor(m: Instance): any
+	local t = tickets[m]
+	if t then
+		return t
+	end
+	local idx = m:GetAttribute("PumpIndex") or 1
+	local p = JUI.panel(gui, {
+		name = "Ticket" .. idx,
+		size = UDim2.fromOffset(280, 112),
+		anchor = Vector2.new(1, 0),
+		position = UDim2.new(1, -20, 0, 70 + (math.max(1, idx) - 1) * 122),
+		title = string.format("BOMBA %d", idx),
+		serial = "NAGHIHINTAY · WAITING",
+		seed = idx,
+	})
+	t = {
+		panel = p,
+		cap = JUI.new("Frame", {
+			Name = "GradeCap",
+			Size = UDim2.fromOffset(5, 20),
+			BackgroundColor3 = C.Concrete,
+			BorderSizePixel = 0,
+			ZIndex = 3,
+		}, p.body),
+		req = JUI.text(p.body, "JText", "", {
+			Name = "Request",
+			Position = UDim2.fromOffset(12, 0),
+			Size = UDim2.new(0.62, -12, 0, 20),
+			TextSize = 16,
+			ZIndex = 3,
+		}),
+		mood = JUI.text(p.body, "JDim", "", {
+			Name = "Mood",
+			AnchorPoint = Vector2.new(1, 0),
+			Position = UDim2.new(1, 0, 0, 2),
+			Size = UDim2.new(0.38, 0, 0, 16),
+			TextXAlignment = Enum.TextXAlignment.Right,
+			ZIndex = 3,
+		}),
+		bar = JUI.bar(p.body, {
+			name = "Patience",
+			position = UDim2.fromOffset(0, 24),
+			size = UDim2.new(1, 0, 0, 10),
+			color = JUI.patienceColor(1),
+		}),
+		quote = JUI.text(p.body, "JDim", "", {
+			Name = "Quote",
+			Position = UDim2.fromOffset(0, 38),
+			Size = UDim2.new(1, 0, 0, 24),
+			TextYAlignment = Enum.TextYAlignment.Top,
+			TextTruncate = Enum.TextTruncate.AtEnd,
+			ZIndex = 3,
+		}),
+	}
+	tickets[m] = t
+	return t
+end
+
+local function setPatience(bar: any, k: number)
+	bar:set(k)
+	bar:color(JUI.patienceColor(k))
+	bar.fill.BackgroundTransparency = k < 0.15 and 0.6 * breath() or 0
+end
+
+local function moodText(m: Instance): (string, Color3)
+	local md = MOOD[m:GetAttribute("CustomerMood") or "calm"] or MOOD.calm
+	return md[1], md[2]
+end
+
+local function updateTicket(m: Instance, show: boolean)
+	local t = tickets[m]
+	if not show then
+		if t then
+			JUI.hide(t.panel.root)
+		end
+		return
+	end
+	t = ticketFor(m)
+	local gid = m:GetAttribute("WaitFuel")
+	local def = fuelDef(gid)
+	local name = def and def.label or string.upper(tostring(gid or "?"))
+	t.req.Text = m:GetAttribute("WaitFull") == true and string.format("%s · FULL TANK", name)
+		or string.format("%s · ₱%d", name, m:GetAttribute("WaitPesos") or 0)
+	t.cap.BackgroundColor3 = (gid and JUI.Grade[gid]) or C.Concrete
+	local mt, mc = moodText(m)
+	t.mood.Text = mt
+	t.mood.TextColor3 = mc
+	local k = m:GetAttribute("CustomerPatience") or 1
+	setPatience(t.bar, k)
+	local line = recentLine(m, 8)
+	local op = m:GetAttribute("OperatorId") or 0
+	if line then
+		t.quote.Text = "<i>“" .. line .. "”</i>"
+		t.quote.TextColor3 = C.Cream
+	elseif op ~= 0 then
+		t.quote.Text = "Sinisilbihan na. [Being served.]"
+		t.quote.TextColor3 = C.Concrete
+	else
+		t.quote.Text = string.format("%s · naghihintay [waiting]", tostring(m:GetAttribute("WaitBike") or "Motor"))
+		t.quote.TextColor3 = C.Concrete
+	end
+	JUI.show(t.panel.root)
+	if k < 0.15 and op == 0 then
+		maybeGlitch(t.panel.root)
+	end
+end
+
+-- ---------------------------------------------------------------- transaction slip
+local slip = JUI.slip(gui, {
+	name = "Slip",
+	width = 300,
+	height = 470,
+	anchor = Vector2.new(1, 0),
+	position = UDim2.new(1, -24, 0.34, 0),
+})
+local slipToken = 0
+
+local function showSlip(lines: { any }, stamp: { [string]: any }, torn: boolean, glitch: boolean)
+	slipToken += 1
+	local my = slipToken
+	local root = slip.root
+	local base = root:GetAttribute("JBase") or root.Position
+	root.Rotation = 0
+	JUI.show(root)
+	slip:print(lines, stamp)
+	local printed = #lines * 0.09 + 0.45 -- the printer feed plus the stamp
+	if glitch then
+		task.delay(printed + 0.15, function()
+			if slipToken == my then
+				JUI.glitch(root, true)
+			end
+		end)
+	end
+	if torn then
+		-- the slip is ripped off the printer and dropped
+		task.delay(printed + 1.6, function()
+			if slipToken ~= my then
+				return
+			end
+			root:SetAttribute("JShown", false)
+			local tw = TweenService:Create(root, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+				Rotation = 9,
+				Position = base + UDim2.fromOffset(18, 90),
+				GroupTransparency = 1,
+			})
+			tw.Completed:Connect(function()
+				if slipToken == my then
+					root.Visible = false
+					root.Rotation = 0
+					root.Position = base
+				end
+			end)
+			tw:Play()
+		end)
+	else
+		task.delay(printed + 6, function()
+			if slipToken == my then
+				JUI.hide(root)
+			end
+		end)
+	end
+end
+
+local STAMP = {
+	perfect = { text = "SALAMAT", color = JUI.Grade.Unleaded },
+	under = { text = "KULANG", color = PAPER_MUSTARD },
+	over = { text = "SOBRA", color = C.Oxide },
+	overflow = { text = "UMAPAW", color = C.Oxide },
+}
+
+local function satisfaction(r: any): string
+	local mood = r.mood or "calm"
+	if r.grade == "overflow" then
+		mood = "angry"
+	elseif (r.grade == "under" or r.grade == "over") and mood == "calm" then
+		mood = "annoyed"
+	end
+	if mood == "angry" then
+		return "Galit [Angry]"
+	elseif mood == "annoyed" then
+		return "Inis [Annoyed]"
+	elseif (r.patience or 1) > 0.5 then
+		return "Masaya [Happy]"
+	end
+	return "Ayos [Fine]"
+end
+
+local function slipHeader(pumpIdx: number, fuel: any, price: number, bike: any): { any }
+	local def = fuelDef(fuel)
+	return {
+		{ "JATOT GASOLINAHAN", string.format("BOMBA %d", pumpIdx), bold = true },
+		{ "URI [GRADE]", def and def.label or string.upper(tostring(fuel or "?")) },
+		{ "PRESYO/L", peso(price or 0) },
+		{ "MOTOR", tostring(bike or "Motor") },
+		{ "-" },
+	}
+end
+
+local function resultSlip(r: any)
+	local lines = slipHeader(r.pump, r.fuel, r.price, r.bike)
+	table.insert(lines, { "HININGI [ASKED]", r.full and "FULL TANK" or peso(r.requestedPesos) })
+	table.insert(lines, { "  litro [litres]", string.format("%.3f L", r.requestedLitres) })
+	table.insert(lines, { "NAKARGA [PUMPED]", string.format("%.3f L", r.dispensedLitres) })
+	if r.overLitres > 0.0005 then
+		table.insert(lines, { "SOBRA [OVER]", string.format("+%.3f L", r.overLitres), color = C.Oxide })
+	elseif r.underLitres > 0.0005 then
+		table.insert(lines, { "KULANG [SHORT]", string.format("-%.3f L", r.underLitres), color = PAPER_MUSTARD })
+	end
+	if r.spilledLitres > 0 then
+		table.insert(lines, { "NATAPON [SPILT]", string.format("%.2f L", r.spilledLitres), color = C.Oxide })
+	end
+	table.insert(lines, { "-" })
+	table.insert(lines, { "BAYAD [PAID]", peso(r.paid) })
+	local free = (r.dispensedPesos or 0) - (r.paid or 0)
+	if r.grade ~= "perfect" and not r.full and free > 0.005 then
+		table.insert(lines, { "LIBRE [FREE]", "-" .. peso(free), color = C.Oxide }) -- the fuel given away
+	end
+	if (r.tip or 0) > 0 then
+		table.insert(lines, { "TIP", "+" .. peso(r.tip), color = JUI.Grade.Unleaded })
+	end
+	table.insert(lines, { "BAWAS [DEDUCT]", peso(r.deduction or 0) })
+	table.insert(lines, { "-" })
+	table.insert(lines, { "KABUUAN [TOTAL]", peso(r.earned), bold = true })
+	table.insert(lines, { "CUSTOMER", satisfaction(r) })
+	table.insert(lines, { "SHIFT", peso(player:GetAttribute("J_ShiftPesos") or 0) })
+	local stamp = STAMP[r.grade] or STAMP.perfect
+	showSlip(lines, stamp, false, r.grade == "over" or r.grade == "overflow")
+end
+
+local function leftSlip(d: any)
+	local lines = slipHeader(d.pump, d.fuel, d.price, d.bike)
+	table.insert(lines, { "HININGI [ASKED]", d.full and "FULL TANK" or peso(d.requestedPesos) })
+	table.insert(lines, { "NAKARGA [PUMPED]", "0.000 L" })
+	table.insert(lines, { "-" })
+	table.insert(lines, { "KABUUAN [TOTAL]", peso(0), bold = true })
+	table.insert(lines, { "CUSTOMER", "Umalis [Left]", color = C.Oxide })
+	table.insert(lines, { "- - - PUNIT [TORN] - - -", "" })
+	showSlip(lines, { text = "UMALIS", color = C.Oxide }, true, true)
+end
+
+Fuel.OnClientEvent:Connect(function(kind: string, data: any)
+	if kind == "result" and typeof(data) == "table" then
+		resultSlip(data)
+	elseif kind == "left" and typeof(data) == "table" then
+		leftSlip(data)
+	end
+end)
+
+-- ---------------------------------------------------------------- the squeeze
+-- touch: a big push button beside the HUD (shown only on touch screens while pumping)
 local pumpButton = JUI.button(gui, {
 	name = "PumpButton",
 	label = "PUMPIGA",
@@ -354,13 +783,149 @@ local function controlsHint(): string
 	return "Pindutin nang matagal: Left Click  ·  Tapos: E   [Hold to pump · E when done]"
 end
 
+-- ---------------------------------------------------------------- HUD update
 local shownPump: Instance? = nil
-local warned = false
+local warnedSpill, warnedOver = false, false
+local lastPatience = 1
+local nextFlicker = 0
+
+local function updateHud(m: Instance, idx: number, pumping: boolean)
+	if shownPump ~= m then
+		shownPump = m
+		builtFor = nil
+		dial, glass = nil, nil
+		gauges:ClearAllChildren()
+		warnedSpill, warnedOver = false, false
+		lastPatience = m:GetAttribute("CustomerPatience") or 1
+		hud.serial.Text = string.format("BOMBA %d", idx)
+		patienceBar:set(lastPatience, true)
+		JUI.show(hud.root)
+	end
+	local gid = m:GetAttribute("ReqFuel") or m:GetAttribute("WaitFuel") or pickedGrade[idx]
+	local def = fuelDef(gid)
+	local price = def and def.price or 0
+	gradeLabel.Text = def and def.label or "GASOLINA"
+	gradePrice.Text = def and string.format("₱%.2f bawat litro [per litre]", def.price) or ""
+	gradeCap.BackgroundColor3 = (gid and JUI.Grade[gid]) or C.Concrete
+
+	local full = m:GetAttribute("ReqFull") == true
+	local reqL = m:GetAttribute("ReqLitres") or 0
+	local reqP = m:GetAttribute("ReqPesos") or 0
+	local cap = m:GetAttribute("TankCap") or 0
+	local start = m:GetAttribute("TankStart") or 0
+	local level = m:GetAttribute("TankLevel") or start
+	local litres = m:GetAttribute("FuelLitres") or 0
+	local pesos = m:GetAttribute("FuelPesos") or 0
+	local spilled = m:GetAttribute("Spilled") or 0
+	local flow = m:GetAttribute("Flow") or 0
+	local k = m:GetAttribute("FuelProgress") or 0
+	local patience = m:GetAttribute("CustomerPatience")
+	if typeof(patience) == "number" then
+		lastPatience = patience
+	end
+
+	-- gauges
+	local key = string.format("%.3f|%.2f|%.3f|%s", reqL, cap, start, tostring(full))
+	if reqL > 0 and builtFor ~= key then
+		builtFor = key
+		buildGauges(reqL, start, cap, full)
+	end
+	if dial then
+		dial:set(litres)
+	end
+	if glass and cap > 0 then
+		glass:set(level / cap)
+		glass:color(spilled > 0 and C.Oxide or C.Amber)
+	end
+	local brim = cap > 0 and level >= cap - 0.005
+	fullLamp:set(brim, spilled > 0 and C.Oxide or C.Amber)
+	flowLamp:set(flow > 0)
+
+	-- numbers
+	pesoLabel.Text = string.format("₱ %.2f", pesos)
+	litreLabel.Text = string.format("%.3f L", litres)
+	if reqL > 0 then
+		reqLabel.Text = full and string.format("HININGI: FULL TANK  (%.2f L)", reqL)
+			or string.format("HININGI: ₱%d  (%.2f L)", reqP, reqL)
+	else
+		reqLabel.Text = "HININGI: —"
+	end
+	tankLabel.Text = cap > 0 and string.format("%s · %.1f L", tostring(m:GetAttribute("BikeKind") or "Motor"), cap) or ""
+	local est
+	if full then
+		est = math.max(0, math.min(level, cap) - start) * price
+	else
+		est = math.min(math.min(litres, reqL) * price, reqP)
+		if k >= 1 - TOL and k <= 1 + TOL and spilled <= 0 then
+			est = reqP -- within tolerance they pay the round amount
+		end
+	end
+	estLabel.Text = string.format("TANTYA [EST.] %s  ·  SHIFT %s", peso(est), peso(player:GetAttribute("J_ShiftPesos") or 0))
+
+	-- patience and mood
+	setPatience(patienceBar, lastPatience)
+	local mt, mc = moodText(m)
+	moodLabel.Text = mt
+	moodLabel.TextColor3 = mc
+	local line = recentLine(m, 6)
+	quoteLabel.Text = line and ("<i>“" .. line .. "”</i>") or ""
+
+	-- warnings, most urgent first
+	local text, color, wrong = "", C.Concrete, false
+	if spilled > 0 then
+		text = string.format("UMAAPAW! %.2f L natapon. Bitawan! [OVERFLOWING! %.2f L spilled. Let go!]", spilled, spilled)
+		color, wrong = C.Oxide, true
+		if not warnedSpill then
+			warnedSpill = true
+			JUI.alarm(hud)
+			nextGlitch[hud.root] = os.clock() + 6 + math.random() * 4
+		end
+	elseif not full and k > 1 + TOL then
+		text, color, wrong = "SOBRA NA! Bitawan! [OVER! Let go!]", C.Oxide, true
+		if not warnedOver then
+			warnedOver = true
+			JUI.alarm(hud)
+			nextGlitch[hud.root] = os.clock() + 6 + math.random() * 4
+		end
+	elseif full and reqL > 0 and level - start >= reqL * (1 - TOL) then
+		text, color = "Puno na. Tapos na? [Full. Done?]", C.Fluoro
+	elseif cap > 0 and level >= cap * 0.96 then
+		text, color = "Malapit nang umapaw! [About to overflow!]", C.Mustard
+	elseif not full and k >= 1 - TOL then
+		text, color = "Sakto na. Tapos na? [Spot on. Done?]", C.Fluoro
+	elseif not full and k > 0.9 then
+		text, color = "Malapit na. Dahan-dahan. [Nearly there. Easy.]", C.Mustard
+	elseif lastPatience < 0.35 then
+		text, color = "Naiinip na ang customer. [The customer is getting impatient.]", JUI.patienceColor(lastPatience)
+	end
+	warnLabel.Text = text
+	warnLabel.TextColor3 = color
+
+	-- critical patience: the dial glass stutters now and then
+	if lastPatience < 0.15 then
+		wrong = true
+		if dial and os.clock() >= nextFlicker then
+			nextFlicker = os.clock() + 1.5 + math.random() * 2
+			JUI.flicker(dial.face, "BackgroundTransparency", 0, 0.6)
+		end
+	end
+	if wrong then
+		maybeGlitch(hud.root)
+	end
+
+	if pumping then
+		hint.Text = controlsHint()
+	else
+		hint.Text = "Lumapit sa tangke. [Move to the tank.]"
+	end
+end
+
 task.spawn(function()
 	while true do
 		task.wait(0.05)
+		local pumper = isPumper()
 		local mine: Instance? = nil
-		if isPumper() then
+		if pumper then
 			for _, m in CollectionService:GetTagged("J_FuelPump") do
 				if m:GetAttribute("OperatorId") == player.UserId and m:GetAttribute("PumpState") == FuelTypes.State.Fueling then
 					mine = m
@@ -380,63 +945,19 @@ task.spawn(function()
 			end
 		end
 		pumpButton.Visible = pumping and UserInputService.PreferredInput == Enum.PreferredInput.Touch
+
 		if mine then
-			local m = mine :: Instance
-			if shownPump ~= m then
-				shownPump = m
-				warned = false
-				local gid = m:GetAttribute("ReqFuel") or pickedGrade[idx :: number]
-				local def = gid and FuelTypes.get(gid)
-				rd.serial.Text = string.format("BOMBA %d", idx :: number)
-				gradeLabel.Text = def and def.label or "GASOLINA"
-				gradePrice.Text = def and string.format("₱%.2f bawat litro [per litre]", def.price) or ""
-				gradeCap.BackgroundColor3 = (gid and JUI.Grade[gid]) or C.Concrete
-				bar:set(0, true)
-				JUI.show(rd.root)
-			end
-			local full = m:GetAttribute("ReqFull") == true
-			local reqL = m:GetAttribute("ReqLitres") or 0
-			local reqP = m:GetAttribute("ReqPesos") or 0
-			local cap = m:GetAttribute("TankCap") or 0
-			local level = m:GetAttribute("TankLevel") or 0
-			local litres = m:GetAttribute("FuelLitres") or 0
-			local pesos = m:GetAttribute("FuelPesos") or 0
-			local spilled = m:GetAttribute("Spilled") or 0
-			local flow = m:GetAttribute("Flow") or 0
-			local k = m:GetAttribute("FuelProgress") or 0
-			reqLabel.Text = full and string.format("HININGI: FULL TANK  (%.2f L)", reqL)
-				or string.format("HININGI: ₱%d  (%.2f L)", reqP, reqL)
-			tankLabel.Text = string.format("TANGKE %.1f L · %s · laman %.2f L", cap, tostring(m:GetAttribute("BikeKind") or ""), level)
-			pesoLabel.Text = string.format("₱ %.2f", pesos)
-			litreLabel.Text = string.format("%.3f L", litres)
-			bar:set(k / SCALE)
-			-- the bar warms toward the target, turns oxide past it
-			if spilled > 0 or k > 1.02 then
-				bar:color(C.Oxide)
-			elseif k > 0.92 then
-				bar:color(C.Mustard)
-			else
-				bar:color(C.Amber)
-			end
-			flowLamp:set(flow > 0)
-			if spilled > 0 then
-				hint.Text = string.format("UMAAPAW! %.2f L natapon. [OVERFLOWING! %.2f L spilled.]", spilled, spilled)
-				hint.TextColor3 = C.Oxide
-				if not warned then
-					warned = true
-					JUI.alarm(rd)
-				end
-			elseif pumping then
-				hint.Text = controlsHint()
-				hint.TextColor3 = C.Concrete
-			else
-				hint.Text = "Lumapit sa tangke. [Move to the tank.]"
-				hint.TextColor3 = C.Concrete
-			end
+			updateHud(mine, idx :: number, pumping)
 		elseif shownPump then
 			shownPump = nil
 			flowLamp:set(false)
-			JUI.hide(rd.root)
+			fullLamp:set(false)
+			JUI.hide(hud.root)
+		end
+
+		-- a ticket for every other pump with a customer waiting at it
+		for _, m in CollectionService:GetTagged("J_FuelPump") do
+			updateTicket(m, pumper and m ~= mine and m:GetAttribute("CustomerPatience") ~= nil)
 		end
 	end
 end)

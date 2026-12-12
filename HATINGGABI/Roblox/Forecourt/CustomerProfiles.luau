@@ -11,7 +11,8 @@
 --   patience              seconds it waits for service while a Pumper is on shift
 --   patienceNoPumper      ... when nobody holds the Pumper role
 --   lines                 request / requestFull / thanks / wrongFuel / impatient / arrive / overfill / overflow /
---                         underfill / angryLeave  (each a list, %s = fuel, %d = amount)
+--                         underfill / angryLeave / hurry / annoyed  (each a list, %s = fuel, %d = amount)
+--                         hurry and annoyed are said while waiting at the pump, at half and a fifth of patience left
 --   look                  jacket / pants / skin / helmet colour lists
 --   chooseRequest(profile, rng) -> fuelId, amount   may return an id that isn't a real grade
 --   onSpawn(customer)  onParked(customer)  onWaiting(customer, waitedSeconds)  onService(customer, kind, data)
@@ -75,6 +76,15 @@ Profiles.list = {
 				"Salamat, boss! [Thanks, boss!]",
 				"Ayos. Salamat ha. [Nice. Thank you.]",
 				"Sige boss, ingat sa duty. [Alright boss, take care on shift.]",
+			},
+			hurry = {
+				"Boss, matagal pa ba? [Boss, will it be long?]",
+				"Boss? Andito ako. [Boss? I'm over here.]",
+				"May tao ba dito? [Is anyone working here?]",
+			},
+			annoyed = {
+				"Ano ba, boss... nagmamadali ako. [Come on, boss... I'm in a hurry.]",
+				"Konti na lang, aalis na 'ko. [A little longer and I'm leaving.]",
 			},
 			impatient = {
 				"Ang tagal... sa iba na lang ako. [Too slow... I'll go somewhere else.]",
