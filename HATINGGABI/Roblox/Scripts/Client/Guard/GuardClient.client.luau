@@ -132,7 +132,7 @@ local function card(level: string, title: string, body: string, dur: number): an
 end
 
 -- ---------------------------------------------------------------- markers in the world
-type Marker = { part: BasePart, gui: BillboardGui, name: TextLabel, dist: TextLabel, stroke: Frame }
+type Marker = { pos: Vector3, part: BasePart, gui: BillboardGui, name: TextLabel, dist: TextLabel, stroke: Frame }
 local markers: { [string]: Marker } = {}
 local function marker(id: string, pos: Vector3?, text: string?, color: Color3?)
 	local m = markers[id]
@@ -166,9 +166,10 @@ local function marker(id: string, pos: Vector3?, text: string?, color: Color3?)
 				TextColor3 = C.Cream, TextStrokeTransparency = 0.4, Text = "",
 			}, b)
 		end
-		m = { part = part, gui = b, name = text(0, 14, JUI.Font.Head), dist = text(16, 12, JUI.Font.Num), stroke = dot }
+		m = { pos = pos, part = part, gui = b, name = text(0, 14, JUI.Font.Head), dist = text(16, 12, JUI.Font.Num), stroke = dot }
 		markers[id] = m
 	end
+	m.pos = pos
 	m.part.Position = pos
 	m.name.Text = text or ""
 	m.stroke.BackgroundColor3 = color or C.Amber
@@ -603,6 +604,11 @@ RunService.Heartbeat:Connect(function(dt)
 	for _, m in markers do
 		m.gui.Enabled = not hideMarkers
 		if root then
+			if player:GetAttribute("J_Lost") then -- the Tikbalang (AnomalyClient): the marker leads round in circles
+				m.part.Position = root.Position + CFrame.Angles(0, os.clock() * 0.35 + 1.4, 0):VectorToWorldSpace(m.pos - root.Position)
+			elseif m.part.Position ~= m.pos then
+				m.part.Position = m.pos
+			end
 			m.dist.Text = string.format("%d m", (root.Position - m.part.Position).Magnitude / 3.3)
 		end
 	end

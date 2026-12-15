@@ -1,0 +1,281 @@
+{
+ "tris": 15800,
+ "min": [
+  -0.4753,
+  -0.7042,
+  0.004
+ ],
+ "max": [
+  0.4742,
+  0.2469,
+  2.5298
+ ],
+ "bones": [
+  {
+   "name": "Root",
+   "parent": null,
+   "head": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Hips",
+   "parent": "Root",
+   "head": [
+    0.0,
+    0.0,
+    1.42
+   ]
+  },
+  {
+   "name": "Spine",
+   "parent": "Hips",
+   "head": [
+    0.0,
+    -0.03,
+    1.63
+   ]
+  },
+  {
+   "name": "Chest",
+   "parent": "Spine",
+   "head": [
+    0.0,
+    -0.11,
+    1.92
+   ]
+  },
+  {
+   "name": "Neck",
+   "parent": "Chest",
+   "head": [
+    0.0,
+    -0.19,
+    2.05
+   ]
+  },
+  {
+   "name": "Head",
+   "parent": "Neck",
+   "head": [
+    0.0,
+    -0.252,
+    2.25
+   ]
+  },
+  {
+   "name": "Jaw",
+   "parent": "Head",
+   "head": [
+    0.0,
+    -0.327,
+    2.265
+   ]
+  },
+  {
+   "name": "UpperArmL",
+   "parent": "Chest",
+   "head": [
+    0.205,
+    -0.178,
+    2.015
+   ]
+  },
+  {
+   "name": "LowerArmL",
+   "parent": "UpperArmL",
+   "head": [
+    0.33323,
+    -0.21309,
+    1.59557
+   ]
+  },
+  {
+   "name": "HandL",
+   "parent": "LowerArmL",
+   "head": [
+    0.42074,
+    -0.33181,
+    1.15985
+   ]
+  },
+  {
+   "name": "FingAL",
+   "parent": "HandL",
+   "head": [
+    0.44418,
+    -0.36362,
+    1.04311
+   ]
+  },
+  {
+   "name": "FingBL",
+   "parent": "FingAL",
+   "head": [
+    0.45888,
+    -0.38377,
+    0.9699
+   ]
+  },
+  {
+   "name": "UpperLegL",
+   "parent": "Hips",
+   "head": [
+    0.1,
+    0.0,
+    1.4
+   ]
+  },
+  {
+   "name": "LowerLegL",
+   "parent": "UpperLegL",
+   "head": [
+    0.125,
+    -0.15,
+    0.95
+   ]
+  },
+  {
+   "name": "FootL",
+   "parent": "LowerLegL",
+   "head": [
+    0.125,
+    0.17,
+    0.52
+   ]
+  },
+  {
+   "name": "HoofL",
+   "parent": "FootL",
+   "head": [
+    0.13,
+    0.03,
+    0.15
+   ]
+  },
+  {
+   "name": "UpperArmR",
+   "parent": "Chest",
+   "head": [
+    -0.205,
+    -0.178,
+    2.015
+   ]
+  },
+  {
+   "name": "LowerArmR",
+   "parent": "UpperArmR",
+   "head": [
+    -0.33323,
+    -0.21309,
+    1.59557
+   ]
+  },
+  {
+   "name": "HandR",
+   "parent": "LowerArmR",
+   "head": [
+    -0.42074,
+    -0.33181,
+    1.15985
+   ]
+  },
+  {
+   "name": "FingAR",
+   "parent": "HandR",
+   "head": [
+    -0.44418,
+    -0.36362,
+    1.04311
+   ]
+  },
+  {
+   "name": "FingBR",
+   "parent": "FingAR",
+   "head": [
+    -0.45888,
+    -0.38377,
+    0.9699
+   ]
+  },
+  {
+   "name": "UpperLegR",
+   "parent": "Hips",
+   "head": [
+    -0.1,
+    0.0,
+    1.4
+   ]
+  },
+  {
+   "name": "LowerLegR",
+   "parent": "UpperLegR",
+   "head": [
+    -0.125,
+    -0.15,
+    0.95
+   ]
+  },
+  {
+   "name": "FootR",
+   "parent": "LowerLegR",
+   "head": [
+    -0.125,
+    0.17,
+    0.52
+   ]
+  },
+  {
+   "name": "HoofR",
+   "parent": "FootR",
+   "head": [
+    -0.13,
+    0.03,
+    0.15
+   ]
+  },
+  {
+   "name": "Tail1",
+   "parent": "Hips",
+   "head": [
+    0.0,
+    0.1,
+    1.46
+   ]
+  },
+  {
+   "name": "Tail2",
+   "parent": "Tail1",
+   "head": [
+    0.0,
+    0.22,
+    1.15
+   ]
+  }
+ ],
+ "glow": [
+  {
+   "name": "Eye",
+   "at": [
+    [
+     0.062,
+     -0.372,
+     2.322
+    ],
+    [
+     -0.062,
+     -0.372,
+     2.322
+    ]
+   ],
+   "r": 0.0165
+  }
+ ],
+ "face": [
+  0.0,
+  -0.407,
+  2.3
+ ]
+}

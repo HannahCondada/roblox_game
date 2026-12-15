@@ -7,6 +7,7 @@
 -- Studio testing (Config.J.DEBUG only): set workspace attribute J_GuardDebug on the SERVER during a shift to
 --   "outage"            start the power failure now
 --   "task:<kind>"       start one task (kinds are the keys of GuardConfig.Tasks, e.g. "task:light")
+--   "anomaly:<Kind> <tier>"  one encounter, e.g. "anomaly:Kapre attack" (tiers: sight, warn, attack)
 --   "scare:<name>"      play one scare on the Guard (behind, figure, voice, knock, scratch, name, rattle, otherlight)
 
 local Players = game:GetService("Players")
@@ -22,6 +23,7 @@ local Horror = require(here:WaitForChild("GuardHorror"))
 local Tasks = require(here:WaitForChild("GuardTasks"))
 local Activities = require(here:WaitForChild("GuardActivities"))
 local Emergencies = require(here:WaitForChild("GuardEmergencies"))
+local Anomaly = require(here:WaitForChild("GuardAnomaly"))
 local S = require(ServerStorage:WaitForChild("J_Lib"):WaitForChild("Survival"))
 local Config = require(ReplicatedStorage:WaitForChild("Modules"):WaitForChild("Config"))
 
@@ -77,6 +79,7 @@ task.spawn(function()
 end)
 
 local function resetWorld()
+	Anomaly.stop()
 	Emergencies.cancelSchedule()
 	Emergencies.stop()
 	Repairs.reset()
@@ -93,6 +96,7 @@ local function begin()
 	Doors.reset()
 	Tasks.begin()
 	Emergencies.schedule(S.progress)
+	Anomaly.begin()
 	Kit.Run.log("guard systems on, guard: " .. (hadGuard and "yes" or "nobody"))
 end
 
@@ -231,6 +235,9 @@ if Config.J and Config.J.DEBUG then
 			return
 		end
 		local kind, arg = string.match(cmd, "^(%a+):?(.*)$")
+		if kind == "anomaly" then
+			Anomaly.test(arg)
+		end
 		if kind == "outage" then
 			Emergencies.start("power")
 		elseif kind == "task" then

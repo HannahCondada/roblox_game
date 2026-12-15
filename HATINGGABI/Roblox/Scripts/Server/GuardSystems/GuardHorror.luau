@@ -1,5 +1,6 @@
 -- JATOT - the Guard's scares (ServerScriptService.GuardSystems.GuardHorror)
--- Small, rare and never in the way of a repair: no damage, no chase, no gore, nothing that hides a puzzle.
+-- Small, rare and never in the way of a repair: no damage, no chase, no gore, nothing that hides a puzzle. (The creatures that can
+-- chase and hurt are GuardAnomaly.)
 -- Horror.try() obeys one shared gap, so two tasks can't stack their scares. Ordinary tasks never call it.
 
 local ServerStorage = game:GetService("ServerStorage")
@@ -139,6 +140,37 @@ function kinds.voice(p: Player)
 	Kit.radio(p, #others > 0 and Kit.pick(others) or "???", Kit.pick(lines), true)
 end
 
+-- the Guard's flashlight stutters for a few seconds
+function kinds.flash(p: Player)
+	Remotes.get("Anomaly"):FireClient(p, "fx", "flashlight", rng:NextNumber(2.5, 5))
+end
+
+-- a shadow slides over the ground with nothing standing there to cast it
+function kinds.shadow(p: Player)
+	Remotes.get("Anomaly"):FireClient(p, "fx", "shadow")
+end
+
+-- the walkie-talkie opens by itself
+function kinds.hiss(p: Player)
+	Remotes.get("Anomaly"):FireClient(p, "fx", "static", 2.5)
+end
+
+-- something heavy, or with hooves, walks past out of sight. Everybody near hears it
+function kinds.steps(_p: Player, pos: Vector3)
+	local at = beyondFence(pos):Lerp(pos, 0.35)
+	local name = rng:NextNumber() < 0.5 and "ent_hoof" or "ent_step_kapre"
+	for i = 1, 6 do
+		Kit.sound(name, at + Vector3.new(i * 2.2, 0, 0), { Volume = 0.6, RollOffMinDistance = 12, RollOffMaxDistance = 80 })
+		task.wait(name == "ent_hoof" and 0.4 or 0.9)
+	end
+end
+
+-- GuardAnomaly: a scare point may become an encounter instead, and nothing is stacked on a running one
+Horror.hook = nil :: ((Player, Vector3) -> boolean)?
+function Horror.quiet(): number -- seconds since the last scare
+	return os.clock() - lastAt
+end
+
 -- try one scare from a list; chance 0..1. Returns true when something happened.
 function Horror.try(p: Player?, pos: Vector3, list: { string }, chance: number, delay: number?): boolean
 	if not p or not Kit.able(p) or rng:NextNumber() > chance then
@@ -148,6 +180,9 @@ function Horror.try(p: Player?, pos: Vector3, list: { string }, chance: number, 
 		return false
 	end
 	lastAt = os.clock()
+	if Horror.hook and Horror.hook(p, pos) then
+		return true
+	end
 	local my = token
 	local name = Kit.pick(list)
 	task.delay(delay or rng:NextNumber(0.6, 3), function()

@@ -27,10 +27,11 @@ local Remotes = {}
 --   Notice        server -> client small toast
 --   Ending        server -> client win/lose screens, credits, checkpoint offer
 --   Shop          both ways        locker (cosmetics) and pass purchases
+--   Anomaly       both ways        the Guard's creatures: jumpscares, struggles, chases (see GuardSystems.GuardAnomaly)
 --   Guard         both ways        everything of the Guard role (see ServerScriptService.GuardSystems.GuardService)
 Remotes.NAMES = {
 	"SceneChanged", "PhoneMessage", "RolePick", "RoleState", "CutsceneCue", "ClueFound", "TitleCard",
-	"Party", "JDialogue", "Clue", "SecretCard", "Ping", "Survival", "NPCSeen", "Notice", "Ending", "Shop", "Guard",
+	"Party", "JDialogue", "Clue", "SecretCard", "Ping", "Survival", "NPCSeen", "Notice", "Ending", "Shop", "Guard", "Anomaly",
 }
 
 local function folder(): Instance

@@ -20,6 +20,8 @@ Tasks.paused = false -- during an emergency
 Tasks.done = 0
 Tasks.earned = 0
 
+Tasks.hook = nil :: ((string, any, Player?) -> ())? -- GuardAnomaly: "start" and "done"
+
 local activities: { [string]: (any) -> boolean } = {}
 local nextId = 0
 local recent: { string } = {}
@@ -140,6 +142,9 @@ function Task:finish(p: Player?, k: number?)
 	end
 	Kit.Run.log("guard task done: " .. self.kind)
 	Tasks.push()
+	if Tasks.hook then
+		Tasks.hook("done", self, p)
+	end
 end
 
 function Task:cancel(text: string?)
@@ -186,6 +191,9 @@ function Tasks.start(kind: string): any
 	Kit.alert(level, def.title, t.alert or t.desc, 8)
 	Tasks.push()
 	Kit.Run.log("guard task: " .. kind .. " (" .. t.place .. ")")
+	if Tasks.hook then
+		Tasks.hook("start", t)
+	end
 	return t
 end
 

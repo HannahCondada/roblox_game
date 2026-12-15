@@ -39,5 +39,17 @@
  {"file": "Scripts/Server/GuardSystems/GuardHorror.luau", "path": "ServerScriptService.GuardSystems.GuardHorror", "class": "ModuleScript"},
  {"file": "Scripts/Server/GuardSystems/GuardTasks.luau", "path": "ServerScriptService.GuardSystems.GuardTasks", "class": "ModuleScript"},
  {"file": "Scripts/Server/GuardSystems/GuardActivities.luau", "path": "ServerScriptService.GuardSystems.GuardActivities", "class": "ModuleScript"},
- {"file": "Scripts/Server/GuardSystems/GuardEmergencies.luau", "path": "ServerScriptService.GuardSystems.GuardEmergencies", "class": "ModuleScript"}
+ {"file": "Scripts/Server/GuardSystems/GuardEmergencies.luau", "path": "ServerScriptService.GuardSystems.GuardEmergencies", "class": "ModuleScript"},
+ {"file": "Modules/AnomalyConfig.luau", "path": "ReplicatedStorage.Modules.AnomalyConfig", "class": "ModuleScript"},
+ {"file": "Modules/AnomalyRig.luau", "path": "ReplicatedStorage.Modules.AnomalyRig", "class": "ModuleScript"},
+ {"file": "Scripts/Tools/AnomalyImporter.luau", "path": "ServerStorage.HG_Tools.AnomalyImporter", "class": "ModuleScript"},
+ {"file": "Scripts/Server/GuardSystems/AnomalyKit.luau", "path": "ServerScriptService.GuardSystems.AnomalyKit", "class": "ModuleScript"},
+ {"file": "Scripts/Server/GuardSystems/GuardAnomaly.luau", "path": "ServerScriptService.GuardSystems.GuardAnomaly", "class": "ModuleScript"},
+ {"file": "Scripts/Server/GuardSystems/Anomalies/Watcher.luau", "path": "ServerScriptService.GuardSystems.Anomalies.Watcher", "class": "ModuleScript"},
+ {"file": "Scripts/Server/GuardSystems/Anomalies/LampWoman.luau", "path": "ServerScriptService.GuardSystems.Anomalies.LampWoman", "class": "ModuleScript"},
+ {"file": "Scripts/Server/GuardSystems/Anomalies/Manananggal.luau", "path": "ServerScriptService.GuardSystems.Anomalies.Manananggal", "class": "ModuleScript"},
+ {"file": "Scripts/Server/GuardSystems/Anomalies/Kapre.luau", "path": "ServerScriptService.GuardSystems.Anomalies.Kapre", "class": "ModuleScript"},
+ {"file": "Scripts/Server/GuardSystems/Anomalies/Tikbalang.luau", "path": "ServerScriptService.GuardSystems.Anomalies.Tikbalang", "class": "ModuleScript"},
+ {"file": "Scripts/Server/GuardSystems/Anomalies/OtherGuard.luau", "path": "ServerScriptService.GuardSystems.Anomalies.OtherGuard", "class": "ModuleScript"},
+ {"file": "Scripts/Client/Guard/AnomalyClient.client.luau", "path": "StarterPlayer.StarterPlayerScripts.AnomalyClient", "class": "LocalScript"}
 ]

@@ -156,6 +156,10 @@ function judge.breakers(p: any, a: any): boolean?
 end
 
 -- ---------------------------------------------------------------- sessions
+function Repairs.isOpen(p: Player): boolean -- is a repair panel on this player's screen?
+	return byPlayer[p] ~= nil and byPlayer[p].open
+end
+
 function Repairs.close(p: Player, finished: boolean?, quiet: boolean?)
 	local s = byPlayer[p]
 	if not s or not s.open then
