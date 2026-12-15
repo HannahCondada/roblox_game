@@ -657,6 +657,10 @@ function PumpStation:onPumpPrompt(p: Player)
 		if self.state ~= S.Awaiting or not self.customer then
 			return
 		end
+		if workspace:GetAttribute("J_PumpsOff") then -- Guard: power failure
+			notice(p, "Walang kuryente ang pompa. Hintayin ang pag-ayos. [No power at the pumps. Wait for the repair.]", 4)
+			return
+		end
 		if self.operator and self.operator ~= p then
 			notice(p, "May gumagamit na ng bombang ito. [Someone is already using this pump.]", 3)
 			return
@@ -896,7 +900,7 @@ function PumpStation:pump(customer: any, n: any)
 		local p = self.operator
 		local root = p and rootOf(p)
 		local near = root ~= nil and (root.Position - (customer.cap :: Attachment).WorldPosition).Magnitude <= CFG.HOLD_DISTANCE
-		local want = f.holding and near and p ~= nil
+		local want = f.holding and near and p ~= nil and not workspace:GetAttribute("J_PumpsOff") -- Guard: no flow without power
 		if want then
 			f.flow = math.min(1, f.flow + dt / CFG.FLOW_RAMP)
 		else

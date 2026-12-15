@@ -32,7 +32,8 @@ local savedType: Enum.CameraType = Enum.CameraType.Custom
 local savedFov = 70
 local timesViewed = 0
 
-local CAM_NAMES = { "CAM 1  LOOB NG TINDAHAN", "CAM 2  HARAPAN", "CAM 3  CR / GILID", "CAM 4  HIGHWAY", "CAM 5  SULOK NG TINDAHAN" }
+local CAM_NAMES = { "CAM 1  LOOB NG TINDAHAN", "CAM 2  HARAPAN", "CAM 3  CR / GILID", "CAM 4  HIGHWAY", "CAM 5  SULOK NG TINDAHAN",
+	"CAM 6  KAHERA", "CAM 7  LIKOD / GENERATOR", "CAM 8  PARADAHAN" }
 
 local function views(): { BasePart }
 	local map = workspace:FindFirstChild("Map")
@@ -57,7 +58,20 @@ local function buildGui()
 	g.DisplayOrder = 20
 	g.Enabled = false
 
+	-- Guard: shown while this camera is broken or the station has no power
+	local dead = Instance.new("TextLabel")
+	dead.Name = "NoSignal"
+	dead.Size = UDim2.fromScale(1, 1)
+	dead.BackgroundColor3 = Color3.fromRGB(8, 10, 9)
+	dead.BorderSizePixel = 0
+	dead.Font = Enum.Font.Code
+	dead.TextSize = 34
+	dead.TextColor3 = Color3.fromRGB(196, 214, 196)
+	dead.Visible = false
+	dead.Parent = g
+
 	local border = Instance.new("Frame")
+	border.Name = "Border"
 	border.BackgroundTransparency = 1
 	border.Size = UDim2.fromScale(1, 1)
 	border.Parent = g
@@ -257,6 +271,7 @@ local function close()
 	camera.FieldOfView = savedFov
 	player:SetAttribute("HG_Frozen", false)
 	player:SetAttribute("HG_InCCTV", false)
+	player:SetAttribute("J_Cam", nil)
 end
 _G.HG_CloseCCTV = close
 
@@ -281,6 +296,14 @@ RunService.RenderStepped:Connect(function(dt)
 		local pan = math.sin(t * 0.25) * math.rad(9)
 		camera.CFrame = v.CFrame * CFrame.Angles(0, pan, 0)
 	end
+	local off = workspace:GetAttribute("J_CCTVOff") == true
+	local fault = off or (v ~= nil and v:GetAttribute("J_CamFault") == true)
+	local dead = gui and gui:FindFirstChild("NoSignal") :: TextLabel?
+	if dead then
+		dead.Visible = fault
+		dead.Text = off and "WALANG KURYENTE\n[NO POWER]" or "WALANG SIGNAL\n[CAMERA FAULT]"
+	end
+	player:SetAttribute("J_Cam", fault and 0 or camIndex) -- GuardClient reports it (camera check tasks)
 	-- the fake figure only shows up on CAM1 / CAM3 depending on where it was put
 	setFakeVisible(fakeFigure ~= nil and (camIndex == 1 or camIndex == 3) and math.floor(t * 8) % 23 ~= 0)
 	hideNoCCTV(true)

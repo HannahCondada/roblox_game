@@ -1,0 +1,1159 @@
+{
+ "unit": "metre",
+ "front": "-Y",
+ "frame": "own",
+ "categories": {
+  "Guard": {
+   "LightPost": {
+    "origin": [
+     5.25,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "LightPost",
+     "LightPost_Lamp_GlowWarm",
+     "LightPost_Door"
+    ],
+    "parts": {
+     "LightPost": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "LightPost_Lamp_GlowWarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "LightPost_Door": [
+      -0.17999982833862305,
+      -0.3199999928474426,
+      1.409999966621399
+     ]
+    },
+    "size": [
+     0.5,
+     1.6150000095367432,
+     5.96999979019165
+    ],
+    "notes": {
+     "lamp": [
+      0,
+      -1.05,
+      5.75
+     ],
+     "box": [
+      0,
+      -0.35,
+      1.4
+     ]
+    },
+    "tris": 452
+   },
+   "FuseboxA": {
+    "origin": [
+     7.050000190734863,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "FuseboxA",
+     "FuseboxA_LampFault_GlowRed",
+     "FuseboxA_LampOK_GlowGreen",
+     "FuseboxA_Door"
+    ],
+    "parts": {
+     "FuseboxA": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "FuseboxA_LampFault_GlowRed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "FuseboxA_LampOK_GlowGreen": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "FuseboxA_Door": [
+      -0.5500001907348633,
+      -0.4300000071525574,
+      -0.07999999821186066
+     ]
+    },
+    "size": [
+     1.2249999046325684,
+     0.5049999952316284,
+     2.5
+    ],
+    "notes": {
+     "front": [
+      0,
+      -0.68,
+      0
+     ],
+     "label": [
+      0,
+      -0.33,
+      -0.64
+     ]
+    },
+    "tris": 1008
+   },
+   "FuseboxB": {
+    "origin": [
+     9.475000381469727,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "FuseboxB",
+     "FuseboxB_LampFault_GlowRed",
+     "FuseboxB_LampOK_GlowGreen",
+     "FuseboxB_Door"
+    ],
+    "parts": {
+     "FuseboxB": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "FuseboxB_LampFault_GlowRed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "FuseboxB_LampOK_GlowGreen": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "FuseboxB_Door": [
+      0.6000003814697266,
+      -0.4300000071525574,
+      0.0
+     ]
+    },
+    "size": [
+     1.5,
+     0.4950000047683716,
+     2.3500001430511475
+    ],
+    "notes": {
+     "front": [
+      0,
+      -0.7,
+      0
+     ]
+    },
+    "tris": 576
+   },
+   "BreakerPanel": {
+    "origin": [
+     11.574999809265137,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "BreakerPanel",
+     "BreakerPanel_LampFault_GlowRed",
+     "BreakerPanel_Door"
+    ],
+    "parts": {
+     "BreakerPanel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "BreakerPanel_LampFault_GlowRed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "BreakerPanel_Door": [
+      -0.35000038146972656,
+      -0.25,
+      -0.03999999910593033
+     ]
+    },
+    "size": [
+     0.7000000476837158,
+     0.30000001192092896,
+     1.850000023841858
+    ],
+    "notes": {
+     "front": [
+      0,
+      -0.56,
+      0
+     ]
+    },
+    "tris": 444
+   },
+   "JunctionBox": {
+    "origin": [
+     13.095000267028809,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "JunctionBox",
+     "JunctionBox_LampFault_GlowRed"
+    ],
+    "parts": {
+     "JunctionBox": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "JunctionBox_LampFault_GlowRed": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.3400000035762787,
+     0.18381792306900024,
+     3.0
+    ],
+    "notes": {},
+    "tris": 152
+   },
+   "OutdoorCamera": {
+    "origin": [
+     14.364999771118164,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "OutdoorCamera",
+     "OutdoorCamera_Led_GlowRed"
+    ],
+    "parts": {
+     "OutdoorCamera": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "OutdoorCamera_Led_GlowRed": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.20000000298023224,
+     0.6617875099182129,
+     0.43680864572525024
+    ],
+    "notes": {},
+    "tris": 124
+   },
+   "Generator": {
+    "origin": [
+     16.71500015258789,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Generator",
+     "Generator_Cap",
+     "Generator_FuseCover",
+     "Generator_CableLoose",
+     "Generator_CableFixed",
+     "Generator_LampRun_GlowGreen",
+     "Generator_LampFault_GlowRed"
+    ],
+    "parts": {
+     "Generator": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Generator_Cap": [
+      1.0699996948242188,
+      0.14000000059604645,
+      1.6100000143051147
+     ],
+     "Generator_FuseCover": [
+      0.4500007629394531,
+      -0.3199999928474426,
+      0.9300000071525574
+     ],
+     "Generator_CableLoose": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Generator_CableFixed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Generator_LampRun_GlowGreen": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Generator_LampFault_GlowRed": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.5399999618530273,
+     1.1150000095367432,
+     2.154592990875244
+    ],
+    "notes": {
+     "fuel": [
+      1.07,
+      -0.1,
+      1.5
+     ],
+     "fuse": [
+      0.55,
+      -0.4,
+      0.93
+     ],
+     "cable": [
+      0.0,
+      -0.4,
+      0.45
+     ],
+     "start": [
+      0.79,
+      -0.4,
+      0.95
+     ],
+     "exhaust": [
+      0.2,
+      0.3,
+      2.15
+     ],
+     "engine": [
+      -0.2,
+      0,
+      0.8
+     ]
+    },
+    "tris": 1466
+   },
+   "FuelTank": {
+    "origin": [
+     19.954999923706055,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "FuelTank"
+    ],
+    "parts": {
+     "FuelTank": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     1.899999976158142,
+     1.1107693910598755,
+     1.9658230543136597
+    ],
+    "notes": {
+     "pump": [
+      -0.3,
+      -0.7,
+      1.1
+     ]
+    },
+    "tris": 378
+   },
+   "JerryCan": {
+    "origin": [
+     22.08500099182129,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "JerryCan"
+    ],
+    "parts": {
+     "JerryCan": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.3955066502094269,
+     0.18000000715255737,
+     0.5043776631355286
+    ],
+    "notes": {},
+    "tris": 116
+   },
+   "ElectricalRoom": {
+    "origin": [
+     26.170507431030273,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "ElectricalRoom",
+     "ElectricalRoom_Tube_GlowWhite",
+     "ElectricalRoom_Bulb_GlowWarm",
+     "ElectricalRoom_Door"
+    ],
+    "parts": {
+     "ElectricalRoom": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ElectricalRoom_Tube_GlowWhite": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ElectricalRoom_Bulb_GlowWarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ElectricalRoom_Door": [
+      -0.5599994659423828,
+      -1.9600000381469727,
+      0.11999999731779099
+     ]
+    },
+    "size": [
+     5.739999771118164,
+     4.900000095367432,
+     4.25
+    ],
+    "notes": {
+     "sign": [
+      0,
+      -2.048,
+      2.59
+     ],
+     "sign_size": [
+      1.42,
+      0.28,
+      0
+     ],
+     "fusebox": [
+      -0.75,
+      1.84,
+      1.5
+     ],
+     "panel": [
+      2.34,
+      0.35,
+      1.55
+     ],
+     "cabinet": [
+      -2.0599999999999996,
+      -0.2,
+      0.1
+     ],
+     "tube": [
+      0,
+      0,
+      2.7
+     ],
+     "bulb": [
+      -1.3,
+      -2.2800000000000002,
+      2.35
+     ],
+     "inner_size": [
+      5.0,
+      4.0,
+      2.9
+     ]
+    },
+    "tris": 1064
+   },
+   "GeneratorRoom": {
+    "origin": [
+     33.34050750732422,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "GeneratorRoom",
+     "GeneratorRoom_Bulb_GlowWarm",
+     "GeneratorRoom_Door"
+    ],
+    "parts": {
+     "GeneratorRoom": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "GeneratorRoom_Bulb_GlowWarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "GeneratorRoom_Door": [
+      0.9199981689453125,
+      -2.319999933242798,
+      0.14000000059604645
+     ]
+    },
+    "size": [
+     6.599999904632568,
+     5.695492744445801,
+     3.0592689514160156
+    ],
+    "notes": {
+     "sign": [
+      -1.2,
+      -2.4379999999999997,
+      2.37
+     ],
+     "sign_size": [
+      1.42,
+      0.28,
+      0
+     ],
+     "generator": [
+      -1.0,
+      0.15,
+      0.1
+     ],
+     "fusebox": [
+      1.75,
+      2.2399999999999998,
+      1.45
+     ],
+     "bulb": [
+      0.4,
+      -0.4,
+      2.45
+     ],
+     "can": [
+      2.7,
+      0.2,
+      0.1
+     ]
+    },
+    "tris": 1692
+   },
+   "FencePanel": {
+    "origin": [
+     39.218448638916016,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "FencePanel"
+    ],
+    "parts": {
+     "FencePanel": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     3.1558845043182373,
+     0.26091378927230835,
+     2.43971848487854
+    ],
+    "notes": {},
+    "tris": 340
+   },
+   "FencePanelLoose": {
+    "origin": [
+     43.374332427978516,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "FencePanelLoose"
+    ],
+    "parts": {
+     "FencePanelLoose": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     3.1558845043182373,
+     1.034999966621399,
+     2.4315690994262695
+    ],
+    "notes": {},
+    "tris": 668
+   },
+   "SheetPanel": {
+    "origin": [
+     47.462276458740234,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "SheetPanel"
+    ],
+    "parts": {
+     "SheetPanel": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     3.0199999809265137,
+     0.14499999582767487,
+     2.200000047683716
+    ],
+    "notes": {},
+    "tris": 288
+   },
+   "SheetPanelLoose": {
+    "origin": [
+     51.482276916503906,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "SheetPanelLoose"
+    ],
+    "parts": {
+     "SheetPanelLoose": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     3.0199999809265137,
+     0.4390466511249542,
+     2.2252774238586426
+    ],
+    "notes": {},
+    "tris": 192
+   },
+   "GatePost": {
+    "origin": [
+     54.16227722167969,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "GatePost"
+    ],
+    "parts": {
+     "GatePost": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.3400000035762787,
+     0.3400000035762787,
+     2.379999876022339
+    ],
+    "notes": {},
+    "tris": 24
+   },
+   "GateLeaf": {
+    "origin": [
+     55.36691665649414,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "GateLeaf"
+    ],
+    "parts": {
+     "GateLeaf": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     2.8346409797668457,
+     0.07999999821186066,
+     2.200000047683716
+    ],
+    "notes": {},
+    "tris": 436
+   },
+   "Padlock": {
+    "origin": [
+     59.31191635131836,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Padlock"
+    ],
+    "parts": {
+     "Padlock": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.28600001335144043,
+     0.22307579219341278,
+     0.24831479787826538
+    ],
+    "notes": {},
+    "tris": 184
+   },
+   "StorageCabinet": {
+    "origin": [
+     61.06791687011719,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "StorageCabinet",
+     "StorageCabinet_DoorL",
+     "StorageCabinet_DoorR"
+    ],
+    "parts": {
+     "StorageCabinet": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "StorageCabinet_DoorL": [
+      -0.5999984741210938,
+      -0.25,
+      0.07999999821186066
+     ],
+     "StorageCabinet_DoorR": [
+      0.5999984741210938,
+      -0.25,
+      0.07999999821186066
+     ]
+    },
+    "size": [
+     1.2300000190734863,
+     0.574999988079071,
+     1.9600000381469727
+    ],
+    "notes": {
+     "shelf": [
+      0,
+      0,
+      1.03
+     ],
+     "front": [
+      0,
+      -0.5,
+      1.1
+     ]
+    },
+    "tris": 376
+   },
+   "Toolbox": {
+    "origin": [
+     62.91791534423828,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Toolbox"
+    ],
+    "parts": {
+     "Toolbox": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.4699999988079071,
+     0.22749999165534973,
+     0.3379903733730316
+    ],
+    "notes": {},
+    "tris": 104
+   },
+   "WalkieTalkie": {
+    "origin": [
+     64.19591522216797,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "WalkieTalkie"
+    ],
+    "parts": {
+     "WalkieTalkie": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.07799999415874481,
+     0.04699999839067459,
+     0.32999998331069946
+    ],
+    "notes": {},
+    "tris": 84
+   },
+   "KeyRing": {
+    "origin": [
+     65.30891418457031,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "KeyRing"
+    ],
+    "parts": {
+     "KeyRing": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.28185534477233887,
+     0.17557010054588318,
+     0.03199999779462814
+    ],
+    "notes": {},
+    "tris": 288
+   },
+   "FuseCarton": {
+    "origin": [
+     66.66277313232422,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "FuseCarton"
+    ],
+    "parts": {
+     "FuseCarton": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.30000001192092896,
+     0.20000000298023224,
+     0.20000001788139343
+    ],
+    "notes": {},
+    "tris": 224
+   },
+   "MaintenanceGear": {
+    "origin": [
+     68.03276824951172,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "MaintenanceGear"
+    ],
+    "parts": {
+     "MaintenanceGear": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.43902111053466797,
+     0.4184648394584656,
+     0.23800000548362732
+    ],
+    "notes": {},
+    "tris": 416
+   },
+   "LostFlashlight": {
+    "origin": [
+     69.35179138183594,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "LostFlashlight"
+    ],
+    "parts": {
+     "LostFlashlight": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.27250000834465027,
+     0.09000000357627869,
+     0.09000000357627869
+    ],
+    "notes": {},
+    "tris": 84
+   },
+   "Footprint": {
+    "origin": [
+     70.58661651611328,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "Footprint"
+    ],
+    "parts": {
+     "Footprint": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.12984678149223328,
+     0.3199999928474426,
+     0.0040000006556510925
+    ],
+    "notes": {},
+    "tris": 112
+   },
+   "ScratchMarks": {
+    "origin": [
+     71.82698059082031,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "ScratchMarks"
+    ],
+    "parts": {
+     "ScratchMarks": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "size": [
+     0.3404480218887329,
+     0.0,
+     0.7990286350250244
+    ],
+    "notes": {},
+    "tris": 64
+   },
+   "SedanCream": {
+    "origin": [
+     73.83458709716797,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "SedanCream",
+     "SedanCream_Glass",
+     "SedanCream_Hood",
+     "SedanCream_Trunk",
+     "SedanCream_Door"
+    ],
+    "parts": {
+     "SedanCream": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "SedanCream_Glass": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "SedanCream_Hood": [
+      0.0,
+      -0.9200000166893005,
+      0.8500000238418579
+     ],
+     "SedanCream_Trunk": [
+      0.0,
+      1.2599999904632568,
+      0.8500000238418579
+     ],
+     "SedanCream_Door": [
+      0.779998779296875,
+      -0.9300000071525574,
+      0.6299999952316284
+     ]
+    },
+    "size": [
+     1.8199999332427979,
+     4.5,
+     1.409999966621399
+    ],
+    "notes": {
+     "door": [
+      1.15,
+      -0.4,
+      0.9
+     ],
+     "plate": [
+      0,
+      2.5,
+      0.66
+     ],
+     "plate_at": [
+      0,
+      2.168,
+      0.66
+     ],
+     "plate_front_at": [
+      0,
+      -2.262,
+      0.36
+     ],
+     "plate_size": [
+      0.4,
+      0.14,
+      0
+     ],
+     "window": [
+      -1.15,
+      -0.3,
+      1.1
+     ],
+     "rear": [
+      -1.15,
+      0.7,
+      1.0
+     ],
+     "engine": [
+      0,
+      -2.4,
+      0.8
+     ],
+     "seat": [
+      0,
+      0.72,
+      0.6
+     ],
+     "glass_side": [
+      -0.78,
+      -0.2,
+      1.1
+     ]
+    },
+    "tris": 1136
+   },
+   "SedanBlue": {
+    "origin": [
+     76.65458679199219,
+     0.0,
+     0.0
+    ],
+    "objects": [
+     "SedanBlue",
+     "SedanBlue_Glass",
+     "SedanBlue_Hood",
+     "SedanBlue_Trunk",
+     "SedanBlue_Door"
+    ],
+    "parts": {
+     "SedanBlue": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "SedanBlue_Glass": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "SedanBlue_Hood": [
+      0.0,
+      -0.9200000166893005,
+      0.8500000238418579
+     ],
+     "SedanBlue_Trunk": [
+      0.0,
+      1.2599999904632568,
+      0.8500000238418579
+     ],
+     "SedanBlue_Door": [
+      0.779998779296875,
+      -0.9300000071525574,
+      0.6299999952316284
+     ]
+    },
+    "size": [
+     1.8199999332427979,
+     4.5,
+     1.409999966621399
+    ],
+    "notes": {
+     "door": [
+      1.15,
+      -0.4,
+      0.9
+     ],
+     "plate": [
+      0,
+      2.5,
+      0.66
+     ],
+     "plate_at": [
+      0,
+      2.168,
+      0.66
+     ],
+     "plate_front_at": [
+      0,
+      -2.262,
+      0.36
+     ],
+     "plate_size": [
+      0.4,
+      0.14,
+      0
+     ],
+     "window": [
+      -1.15,
+      -0.3,
+      1.1
+     ],
+     "rear": [
+      -1.15,
+      0.7,
+      1.0
+     ],
+     "engine": [
+      0,
+      -2.4,
+      0.8
+     ],
+     "seat": [
+      0,
+      0.72,
+      0.6
+     ],
+     "glass_side": [
+      -0.78,
+      -0.2,
+      1.1
+     ]
+    },
+    "tris": 1136
+   }
+  }
+ }
+}

@@ -192,7 +192,7 @@ local function doLight(): boolean
 		end
 		restored = true
 		for l, b in saved do
-			if l.Parent then
+			if l.Parent and l:GetAttribute("J_PowerCut") ~= true then -- Guard: not while its circuit is dead
 				l.Enabled = true
 				if reduceFlashing() then
 					l.Brightness = 0
@@ -201,7 +201,8 @@ local function doLight(): boolean
 			end
 		end
 		for g, c in glowSaved do
-			if g.Parent then
+			local l = next(lights) and lights[1]
+			if g.Parent and not (l and l:GetAttribute("J_PowerCut")) then
 				g.Material = Enum.Material.Neon
 				g.Color = c
 			end

@@ -361,7 +361,7 @@ local function runCustomer(c: any, my: number)
 		local waited = 0
 		while not c.pump and not c.leaving and my == token do
 			task.wait(0.5)
-			waited += 0.5
+			waited += workspace:GetAttribute("J_PumpsOff") and 0 or 0.5 -- Guard: patience waits during a power failure
 			if waited > patienceFor(c) then
 				say(c, "impatient")
 				leave(c, "impatient")
@@ -402,7 +402,7 @@ local function runCustomer(c: any, my: number)
 	pump.model:SetAttribute("CustomerPatience", 1)
 	while not c.leaving and my == token do
 		task.wait(0.5)
-		local idle = pump.state == S.Awaiting and pump.stage == "none"
+		local idle = pump.state == S.Awaiting and pump.stage == "none" and not workspace:GetAttribute("J_PumpsOff")
 		local limit = patienceFor(c) + (c.stayExtra or 0)
 		if idle then
 			waited += 0.5
@@ -511,7 +511,7 @@ function Director.start(auto: boolean)
 				table.remove(queue, 1)
 			end
 			if Director.auto and os.clock() >= nextSpawn then
-				if #customers < CFG.MAX_ACTIVE and #queue < CFG.MAX_QUEUE then
+				if #customers < CFG.MAX_ACTIVE and #queue < CFG.MAX_QUEUE and not workspace:GetAttribute("J_PumpsOff") then
 					spawnCustomer(nil)
 				end
 				nextSpawn = os.clock() + rng:NextNumber(CFG.GAP[1], CFG.GAP[2])
