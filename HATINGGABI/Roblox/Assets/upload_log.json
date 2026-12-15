@@ -19,6 +19,27 @@
   },
   "HorrorProps": {
    "op": "3047472b-c5ce-4f06-94aa-bc222cc92785"
+  },
+  "GRD_Guard": {
+   "assetId": "137402768636498"
+  },
+  "ENT_LampWoman": {
+   "assetId": "110368802604920"
+  },
+  "ENT_Manananggal": {
+   "assetId": "129507339510862"
+  },
+  "ENT_Kapre": {
+   "assetId": "78063212042854"
+  },
+  "ENT_Tikbalang": {
+   "assetId": "102492469661561"
+  },
+  "ENT_OtherGuard": {
+   "assetId": "89974285407496"
+  },
+  "ENT_Watcher": {
+   "assetId": "77490139372050"
   }
  },
  "audio": {
@@ -109,6 +130,74 @@
   "knock_heavy": {
    "op": "36a3a337-b4ac-433d-83d1-8f42558820c5",
    "assetId": "76138857257960"
+  },
+  "ent_hit": {
+   "op": "e1147eed-f6c0-4dd9-ac5a-a58980a52f8a",
+   "assetId": "97006973366531"
+  },
+  "ent_scream_woman": {
+   "op": "b2b0040d-1cd5-483d-94ed-94964ac7c622",
+   "assetId": "96529740527912"
+  },
+  "ent_scream_watcher": {
+   "op": "400a9cb0-a710-4496-9b3a-8a850e83fdb2",
+   "assetId": "130979607242307"
+  },
+  "ent_shriek_manananggal": {
+   "op": "930e3a4e-fae8-4afb-a54e-ef2a6f5f7b41",
+   "assetId": "131536197163673"
+  },
+  "ent_roar_kapre": {
+   "op": "5a491daf-8473-4864-a50a-b2b38d95a661",
+   "assetId": "139416030439435"
+  },
+  "ent_growl_kapre": {
+   "op": "ad2a8d45-34f3-43f7-a894-c1fb007ab504",
+   "assetId": "132310859246613"
+  },
+  "ent_laugh_tikbalang": {
+   "op": "28c243e7-a5f2-4dd2-9c46-4ded17db1c48",
+   "assetId": "129250361833450"
+  },
+  "ent_scream_other": {
+   "op": "d2d36172-eeff-490b-a6a0-6879abf95d3d",
+   "assetId": "111766093856920"
+  },
+  "ent_hum_woman": {
+   "op": "5efba7e6-09c8-4219-ad55-697e08808990",
+   "assetId": "132086182179486"
+  },
+  "ent_tiktik": {
+   "op": "97231f5d-0234-4d96-93f1-b091cb4fe345",
+   "assetId": "104144223320214"
+  },
+  "ent_wings": {
+   "op": "b20800ca-61fb-4a28-a7e7-d6252d381530",
+   "assetId": "109666759911868"
+  },
+  "ent_step_kapre": {
+   "op": "f51f6001-23b9-48c6-b58f-6308e381dc65",
+   "assetId": "72145787521915"
+  },
+  "ent_hoof": {
+   "op": "33641520-6383-4608-9722-27340b7a701b",
+   "assetId": "71840030395523"
+  },
+  "ent_breath": {
+   "op": "82521114-9f5f-4964-9f8f-9331d1d478f5",
+   "assetId": "124186135521630"
+  },
+  "ent_watcher_loop": {
+   "op": "271bc2ab-396a-4368-a78b-d33d86992cbb",
+   "assetId": "71596019078747"
+  },
+  "ent_chase_loop": {
+   "op": "e0a0457e-db4a-482b-9acf-c514d69ad027",
+   "assetId": "91331441080863"
+  },
+  "ent_radio_other": {
+   "op": "84af68c7-52df-4ca7-93a7-30116e1a9498",
+   "assetId": "116496907001650"
   }
  },
  "images": {

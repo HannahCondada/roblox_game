@@ -5,7 +5,7 @@
 --    ReplicatedStorage.Modules.JUI). A wrong pick flashes the header red and tears the panel once.
 --  * Hoses: every hose beam sags between the pump and its nozzle, wherever the nozzle is.
 --  * R3: waiting tickets (top right), the fuelling HUD (bottom centre: dial, tank sight glass, FULL lamp, patience,
---    estimated pay, the rider's lines, warnings) and the printed transaction slip (right).
+--    estimated pay, the rider's lines, warnings) and the printed transaction slip (left).
 --  * The squeeze: fuel flows only while the Pumper holds it (InputContext "PumpContext": left mouse, gamepad RT,
 --    touch button PUMPIGA).
 -- Works with StreamingEnabled: pumps and bikes are picked up through CollectionService as they stream in.
@@ -79,41 +79,52 @@ end)
 -- ---------------------------------------------------------------- fuel panel (JUI terminal style)
 local JUI = require(Modules:WaitForChild("JUI"))
 local C = JUI.C
+local readable = require(Modules:WaitForChild("GuardConfig")).readable -- keeps the text legible in a small window
+
+local function heading(p: any)
+	p.title.TextSize = 18
+	p.serial.TextSize = 14
+	p.serial.TextTransparency = 0.1
+end
 
 local gui = JUI.mount("PumpUI", 20)
 
 local sel = JUI.panel(gui, {
 	name = "FuelPanel",
-	size = UDim2.fromOffset(470, 210),
+	size = UDim2.fromOffset(600, 256),
 	position = UDim2.new(0.5, 0, 1, -96),
 	title = "BOMBA",
 	serial = "JATOT · GASOLINAHAN",
 	closable = true,
 })
+readable(sel.root, nil, 0.6)
+heading(sel)
 local close = JUI.headButton(sel, "X")
 close.Name = "Cancel"
 
 local waitLamp = JUI.lamp(sel.body, {
-	position = UDim2.fromOffset(5, 11),
-	size = 10,
+	position = UDim2.fromOffset(6, 13),
+	size = 12,
 	color = C.Amber,
 	on = true,
 })
 JUI.text(sel.body, "JText", "Piliin ang gasolinang hiningi ng customer.", {
 	Name = "Instruction",
-	Position = UDim2.fromOffset(18, 0),
-	Size = UDim2.new(1, -18, 0, 22),
+	Position = UDim2.fromOffset(22, 0),
+	Size = UDim2.new(1, -22, 0, 26),
+	TextSize = 21,
 })
 JUI.text(sel.body, "JDim", "[Pick the fuel the customer asked for.]", {
 	Name = "InstructionEn",
-	Position = UDim2.fromOffset(18, 21),
-	Size = UDim2.new(1, -18, 0, 16),
+	Position = UDim2.fromOffset(22, 27),
+	Size = UDim2.new(1, -22, 0, 22),
+	TextSize = 17,
 })
 
 local row = JUI.new("Frame", {
 	Name = "Grades",
-	Position = UDim2.fromOffset(0, 46),
-	Size = UDim2.new(1, 0, 0, 104),
+	Position = UDim2.fromOffset(0, 60),
+	Size = UDim2.new(1, 0, 0, 144),
 	BackgroundTransparency = 1,
 	ZIndex = 2,
 }, sel.body)
@@ -136,6 +147,13 @@ for i, id in FuelTypes.list do
 		size = UDim2.new(1 / 3, -7, 1, 0),
 		order = i,
 	})
+	local label = b:FindFirstChild("Label") :: TextLabel
+	label.TextSize = 27
+	label.Position = UDim2.fromOffset(8, 26)
+	label.Size = UDim2.new(1, -16, 0, 34)
+	local tile = b:FindFirstChild("Tile") :: Frame
+	tile.Size = UDim2.new(1, -20, 0, 36);
+	(tile:FindFirstChild("Price") :: TextLabel).TextSize = 21
 	b.Activated:Connect(function()
 		if currentPump then
 			pickedGrade[currentPump] = id
@@ -201,7 +219,7 @@ player:GetAttributeChangedSignal("J_InRun"):Connect(checkPanel)
 -- * Fuelling HUD (bottom centre) while this player runs a fill: the dial (litres pumped, mustard target index,
 --   oxide overfill arc), the tank sight glass (level, starting level, target line, hatched overfill zone), the
 --   FULL lamp, patience, estimated pay, the rider's lines and warnings.
--- * Transaction slip (right): printed when the fill is graded ("result") or torn off when the customer gives up
+-- * Transaction slip (left): printed when the fill is graded ("result") or torn off when the customer gives up
 --   ("left"). Stamps: SALAMAT, KULANG, SOBRA, UMAPAW, UMALIS.
 -- Glitches only when something is wrong (over, spilling, patience critical), at most once every 6-10 s per panel.
 local UserInputService = game:GetService("UserInputService")
@@ -253,57 +271,62 @@ end
 -- ---------------------------------------------------------------- fuelling HUD
 local hud = JUI.panel(gui, {
 	name = "FuelHUD",
-	size = UDim2.fromOffset(560, 280),
+	size = UDim2.fromOffset(680, 350),
 	position = UDim2.new(0.5, 0, 1, -96),
 	title = "NAGKAKARGA  ·  FUELING",
 	serial = "BOMBA",
 })
+readable(hud.root, nil, 0.46)
+heading(hud)
 
 -- left: the dial and the sight glass (rebuilt for every fill, since their scales depend on the request)
 local gauges = JUI.new("Frame", {
 	Name = "Gauges",
-	Size = UDim2.fromOffset(210, 160),
+	Size = UDim2.fromOffset(244, 192),
 	BackgroundTransparency = 1,
 	ZIndex = 2,
 }, hud.body)
 JUI.text(hud.body, "JDim", "NAKARGA [PUMPED]", {
 	Name = "DialLabel",
-	Position = UDim2.fromOffset(0, 164),
-	Size = UDim2.fromOffset(150, 16),
+	Position = UDim2.fromOffset(0, 194),
+	Size = UDim2.fromOffset(180, 20),
 	TextXAlignment = Enum.TextXAlignment.Center,
+	TextSize = 16,
 	ZIndex = 3,
 })
 JUI.text(hud.body, "JDim", "TANGKE", {
 	Name = "GlassLabel",
-	Position = UDim2.fromOffset(152, 164),
-	Size = UDim2.fromOffset(58, 16),
+	Position = UDim2.fromOffset(182, 194),
+	Size = UDim2.fromOffset(68, 20),
 	TextXAlignment = Enum.TextXAlignment.Center,
+	TextSize = 16,
 	ZIndex = 3,
 })
 local fullLamp = JUI.lamp(hud.body, {
 	name = "FullLamp",
-	position = UDim2.fromOffset(165, 196),
-	size = 11,
+	position = UDim2.fromOffset(134, 234),
+	size = 13,
 	color = C.Amber,
 })
 JUI.text(hud.body, "JDim", "PUNO [FULL]", {
 	Name = "FullLabel",
-	Position = UDim2.fromOffset(175, 188),
-	Size = UDim2.fromOffset(60, 16),
+	Position = UDim2.fromOffset(148, 224),
+	Size = UDim2.fromOffset(96, 20),
+	TextSize = 16,
 	ZIndex = 3,
 })
 
 -- right: the readouts
 local info = JUI.new("Frame", {
 	Name = "Info",
-	Position = UDim2.fromOffset(226, 0),
-	Size = UDim2.new(1, -226, 1, 0),
+	Position = UDim2.fromOffset(264, 0),
+	Size = UDim2.new(1, -264, 1, 0),
 	BackgroundTransparency = 1,
 	ZIndex = 2,
 }, hud.body)
 local gradeCap = JUI.new("Frame", {
 	Name = "GradeCap",
-	Size = UDim2.fromOffset(6, 44),
+	Size = UDim2.fromOffset(6, 50),
 	BackgroundColor3 = C.Concrete,
 	BorderSizePixel = 0,
 	ZIndex = 3,
@@ -311,103 +334,111 @@ local gradeCap = JUI.new("Frame", {
 local gradeLabel = JUI.text(info, "JTitle", "—", {
 	Name = "Grade",
 	Position = UDim2.fromOffset(14, -2),
-	Size = UDim2.new(0.5, -14, 0, 26),
+	Size = UDim2.new(0.5, -14, 0, 30),
+	TextSize = 25,
 	ZIndex = 3,
 })
 local gradePrice = JUI.text(info, "JDim", "", {
 	Name = "Price",
-	Position = UDim2.fromOffset(14, 24),
-	Size = UDim2.new(0.55, -14, 0, 16),
+	Position = UDim2.fromOffset(14, 29),
+	Size = UDim2.new(0.6, -14, 0, 20),
+	TextSize = 16,
 	ZIndex = 3,
 })
 local pesoLabel = JUI.text(info, "JNum", "₱ 0.00", {
 	Name = "Pesos",
 	AnchorPoint = Vector2.new(1, 0),
 	Position = UDim2.new(1, 0, 0, -4),
-	Size = UDim2.new(0.5, 0, 0, 30),
+	Size = UDim2.new(0.5, 0, 0, 34),
 	TextXAlignment = Enum.TextXAlignment.Right,
-	TextSize = 28,
+	TextSize = 32,
 	ZIndex = 3,
 })
 local litreLabel = JUI.text(info, "JNum", "0.000 L", {
 	Name = "Litres",
 	AnchorPoint = Vector2.new(1, 0),
-	Position = UDim2.new(1, 0, 0, 26),
-	Size = UDim2.new(0.45, 0, 0, 16),
+	Position = UDim2.new(1, 0, 0, 30),
+	Size = UDim2.new(0.4, 0, 0, 20),
 	TextXAlignment = Enum.TextXAlignment.Right,
 	TextColor3 = C.Cream,
-	TextSize = 14,
+	TextSize = 17,
 	ZIndex = 3,
 })
 local reqLabel = JUI.text(info, "JText", "", {
 	Name = "Request",
-	Position = UDim2.fromOffset(0, 48),
-	Size = UDim2.new(0.62, 0, 0, 18),
-	TextSize = 15,
+	Position = UDim2.fromOffset(0, 56),
+	Size = UDim2.new(0.68, 0, 0, 24),
+	TextSize = 18,
 	ZIndex = 3,
 })
 local tankLabel = JUI.text(info, "JDim", "", {
 	Name = "Tank",
 	AnchorPoint = Vector2.new(1, 0),
-	Position = UDim2.new(1, 0, 0, 50),
-	Size = UDim2.new(0.38, 0, 0, 16),
+	Position = UDim2.new(1, 0, 0, 58),
+	Size = UDim2.new(0.32, 0, 0, 20),
 	TextXAlignment = Enum.TextXAlignment.Right,
+	TextSize = 15,
 	ZIndex = 3,
 })
 local estLabel = JUI.text(info, "JDim", "", {
 	Name = "Estimate",
-	Position = UDim2.fromOffset(0, 68),
-	Size = UDim2.new(1, 0, 0, 16),
+	Position = UDim2.fromOffset(0, 81),
+	Size = UDim2.new(1, 0, 0, 20),
+	TextSize = 17,
 	ZIndex = 3,
 })
 JUI.text(info, "JDim", "PASENSYA [PATIENCE]", {
 	Name = "PatienceLabel",
-	Position = UDim2.fromOffset(0, 88),
-	Size = UDim2.new(0.55, 0, 0, 16),
+	Position = UDim2.fromOffset(0, 107),
+	Size = UDim2.new(0.55, 0, 0, 20),
+	TextSize = 16,
 	ZIndex = 3,
 })
 local moodLabel = JUI.text(info, "JDim", "", {
 	Name = "Mood",
 	AnchorPoint = Vector2.new(1, 0),
-	Position = UDim2.new(1, 0, 0, 88),
-	Size = UDim2.new(0.45, 0, 0, 16),
+	Position = UDim2.new(1, 0, 0, 107),
+	Size = UDim2.new(0.45, 0, 0, 20),
 	TextXAlignment = Enum.TextXAlignment.Right,
+	TextSize = 16,
 	ZIndex = 3,
 })
 local patienceBar = JUI.bar(info, {
 	name = "Patience",
-	position = UDim2.fromOffset(0, 106),
-	size = UDim2.new(1, 0, 0, 12),
+	position = UDim2.fromOffset(0, 130),
+	size = UDim2.new(1, 0, 0, 14),
 	color = JUI.patienceColor(1),
 })
 local quoteLabel = JUI.text(info, "JText", "", {
 	Name = "Quote",
-	Position = UDim2.fromOffset(0, 124),
-	Size = UDim2.new(1, 0, 0, 36),
-	TextSize = 14,
+	Position = UDim2.fromOffset(0, 150),
+	Size = UDim2.new(1, 0, 0, 46),
+	TextSize = 18,
 	TextYAlignment = Enum.TextYAlignment.Top,
 	TextTruncate = Enum.TextTruncate.AtEnd,
 	ZIndex = 3,
 })
 local warnLabel = JUI.text(info, "JText", "", {
 	Name = "Warning",
-	Position = UDim2.fromOffset(0, 162),
-	Size = UDim2.new(1, 0, 0, 18),
-	TextSize = 15,
+	Position = UDim2.fromOffset(0, 200),
+	Size = UDim2.new(1, 0, 0, 46),
+	TextSize = 18,
 	TextTruncate = Enum.TextTruncate.AtEnd,
+	TextYAlignment = Enum.TextYAlignment.Top,
 	ZIndex = 3,
 })
 local flowLamp = JUI.lamp(info, {
 	name = "FlowLamp",
-	position = UDim2.fromOffset(5, 192),
-	size = 10,
+	position = UDim2.fromOffset(6, 263),
+	size = 12,
 	color = C.Fluoro,
 })
 local hint = JUI.text(info, "JDim", "", {
 	Name = "Hint",
-	Position = UDim2.fromOffset(18, 184),
-	Size = UDim2.new(1, -18, 0, 32),
+	Position = UDim2.fromOffset(22, 252),
+	Size = UDim2.new(1, -22, 0, 46),
 	TextYAlignment = Enum.TextYAlignment.Top,
+	TextSize = 17,
 	ZIndex = 3,
 })
 
@@ -431,7 +462,7 @@ local function buildGauges(target: number, start: number, cap: number, full: boo
 	dial = JUI.dial(gauges, {
 		name = "Dial",
 		position = UDim2.fromOffset(0, 6),
-		size = 150,
+		size = 180,
 		max = max,
 		majors = majors,
 		caption = "LITRO",
@@ -443,8 +474,8 @@ local function buildGauges(target: number, start: number, cap: number, full: boo
 	dial:marker(target, C.Mustard)
 	glass = JUI.sightGlass(gauges, {
 		name = "Tank",
-		position = UDim2.fromOffset(166, 6),
-		size = UDim2.fromOffset(30, 150),
+		position = UDim2.fromOffset(198, 6),
+		size = UDim2.fromOffset(36, 180),
 	})
 	if cap > 0 then
 		if not full then
@@ -470,47 +501,58 @@ local function ticketFor(m: Instance): any
 	local idx = m:GetAttribute("PumpIndex") or 1
 	local p = JUI.panel(gui, {
 		name = "Ticket" .. idx,
-		size = UDim2.fromOffset(280, 112),
+		size = UDim2.fromOffset(370, 150),
 		anchor = Vector2.new(1, 0),
-		position = UDim2.new(1, -20, 0, 70 + (math.max(1, idx) - 1) * 122),
+		position = UDim2.new(1, -20, 0, 70),
 		title = string.format("BOMBA %d", idx),
 		serial = "NAGHIHINTAY · WAITING",
 		seed = idx,
 	})
+	heading(p)
+	local scale = readable(p.root, nil, 0.25)
+	local function stack() -- one under the other, whatever the size
+		local at = UDim2.new(1, -20, 0, 70 + (math.max(1, idx) - 1) * (150 * scale.Scale + 10))
+		p.root:SetAttribute("JBase", at)
+		p.root.Position = at
+	end
+	stack()
+	scale:GetPropertyChangedSignal("Scale"):Connect(stack)
 	t = {
 		panel = p,
 		cap = JUI.new("Frame", {
 			Name = "GradeCap",
-			Size = UDim2.fromOffset(5, 20),
+			Size = UDim2.fromOffset(6, 26),
 			BackgroundColor3 = C.Concrete,
 			BorderSizePixel = 0,
 			ZIndex = 3,
 		}, p.body),
 		req = JUI.text(p.body, "JText", "", {
 			Name = "Request",
-			Position = UDim2.fromOffset(12, 0),
-			Size = UDim2.new(0.62, -12, 0, 20),
-			TextSize = 16,
+			Position = UDim2.fromOffset(14, 0),
+			Size = UDim2.new(0.66, -14, 0, 26),
+			TextSize = 21,
 			ZIndex = 3,
 		}),
 		mood = JUI.text(p.body, "JDim", "", {
 			Name = "Mood",
 			AnchorPoint = Vector2.new(1, 0),
-			Position = UDim2.new(1, 0, 0, 2),
-			Size = UDim2.new(0.38, 0, 0, 16),
+			Position = UDim2.new(1, 0, 0, 3),
+			Size = UDim2.new(0.34, 0, 0, 20),
+			TextSize = 16,
 			TextXAlignment = Enum.TextXAlignment.Right,
 			ZIndex = 3,
 		}),
 		bar = JUI.bar(p.body, {
 			name = "Patience",
-			position = UDim2.fromOffset(0, 24),
-			size = UDim2.new(1, 0, 0, 10),
+			position = UDim2.fromOffset(0, 33),
+			size = UDim2.new(1, 0, 0, 13),
 			color = JUI.patienceColor(1),
 		}),
 		quote = JUI.text(p.body, "JDim", "", {
 			Name = "Quote",
-			Position = UDim2.fromOffset(0, 38),
-			Size = UDim2.new(1, 0, 0, 24),
+			Position = UDim2.fromOffset(0, 52),
+			Size = UDim2.new(1, 0, 0, 46),
+			TextSize = 18,
 			TextYAlignment = Enum.TextYAlignment.Top,
 			TextTruncate = Enum.TextTruncate.AtEnd,
 			ZIndex = 3,
@@ -572,11 +614,12 @@ end
 -- ---------------------------------------------------------------- transaction slip
 local slip = JUI.slip(gui, {
 	name = "Slip",
-	width = 300,
-	height = 470,
-	anchor = Vector2.new(1, 0),
-	position = UDim2.new(1, -24, 0.34, 0),
+	width = 320,
+	height = 430,
+	anchor = Vector2.new(0, 0.5), -- on the left: the waiting tickets fill the right side
+	position = UDim2.new(0, 20, 0.5, 14),
 })
+readable(slip.root, 1, 0.26)
 local slipToken = 0
 
 local function showSlip(lines: { any }, stamp: { [string]: any }, torn: boolean, glitch: boolean)
@@ -723,7 +766,7 @@ local pumpButton = JUI.button(gui, {
 pumpButton.AnchorPoint = Vector2.new(1, 1)
 pumpButton.Position = UDim2.new(1, -24, 1, -110)
 pumpButton.Visible = false
-JUI.scaled(pumpButton)
+readable(pumpButton, 1)
 
 -- the squeeze action (Input Action System). The context is enabled only while this player's pump is pumping;
 -- it sinks the left mouse button so nothing else fires while the nozzle is held.
