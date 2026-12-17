@@ -331,7 +331,7 @@ local function gearText(): string
 		end
 	end
 	return string.format(
-		"FLASHLIGHT %s   ·   SUSI [KEYS] OK   ·   TOOLBOX [4]   ·   CCTV %s   ·   TAPOS [DONE] %d   ·   KITA [EARNED] ₱%d",
+		"FLASHLIGHT %s [G]   ·   SUSI [KEYS] OK   ·   TOOLBOX [4]   ·   CCTV %s   ·   TAPOS [DONE] %d   ·   KITA [EARNED] ₱%d",
 		battery and math.floor(battery) .. "%" or "OK",
 		workspace:GetAttribute("J_CCTVOff") and "OFFLINE" or #cams > 0 and "SIRA [FAULT]: " .. table.concat(cams, ", ") or "ONLINE",
 		state.done, state.earned

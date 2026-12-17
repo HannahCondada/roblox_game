@@ -13,7 +13,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ContentProvider = game:GetService("ContentProvider")
 local SoundService = game:GetService("SoundService")
 local TeleportService = game:GetService("TeleportService")
-local TextService = game:GetService("TextService")
 local TweenService = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
 
@@ -21,18 +20,22 @@ local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
 -- ================================================================ SETTINGS
-local PICTURE = "rbxassetid://131046346880069" -- night shot of the station (UI/Textures/loading_station.png)
+-- the station at night with its lamps dying and someone standing on the forecourt. Made by
+-- UI/Textures/build_loading_bg.py from loading_station.png, cut into four 1024 x 576 tiles (row by row) to stay sharp.
+local PICTURE_TILES = { "rbxassetid://139063982728999", "rbxassetid://128451156321929", "rbxassetid://136077474060524", "rbxassetid://132011148135654" }
 local VIGNETTE = "rbxassetid://81028993726355"
 local GRAIN = { "rbxassetid://106132882300877", "rbxassetid://134969727330611", "rbxassetid://116252472670328" }
-local TITLE = "GASOLINAHAN"
-local TITLE_FONT = Font.fromId(12187377325) -- Nosifer: dripping letters (Roblox font library)
+-- "GASOLINAHAN" in Bloodie Curse (Glotta Studio, SIL Open Font License), dark red. Roblox cannot load
+-- custom fonts, so it is a picture made by UI/Textures/render_title.ps1. Uploads are shrunk to 1024 px,
+-- so it is two tiles, left and right, to stay sharp on large screens.
+local TITLE_TILES = { "rbxassetid://79785852294178", "rbxassetid://79545858452181" }
+local TITLE_SIZE = Vector2.new(600, 135) -- same shape as the whole picture (2048 x 460)
 local TEXT_FONT = Font.fromEnum(Enum.Font.SpecialElite)
 local IVORY = Color3.fromRGB(222, 212, 188)
-local BLOOD = Color3.fromRGB(150, 18, 14)
 
 local BIG_HOLD = 2.8 -- seconds the title stays large in the middle
 local SHRINK = 1.4 -- seconds to travel to the corner
-local FILL_SECONDS = 4 -- fastest the pump may fill, so it can be seen on a fast machine
+local FILL_SECONDS = 2 -- fastest the pump may fill, so it can be seen on a fast machine
 local GIVE_UP = 30 -- seconds in "finishing" before the screen lets go anyway
 local STUCK = 120 -- seconds in any phase before the screen lets go anyway
 local AUDIO_OUT = 5 -- seconds the sound takes to fade into gameplay
@@ -97,24 +100,38 @@ local hudGui = new("ScreenGui", { Name = "StationLoadingText", ResetOnSpawn = fa
 hudGui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets -- keep text clear of notches
 
 local screen = new("TextButton", { Name = "Screen", Text = "", AutoButtonColor = false, BorderSizePixel = 0, BackgroundColor3 = Color3.new(0, 0, 0), Size = UDim2.fromScale(1, 1), Visible = false, ClipsDescendants = true, Parent = bgGui })
-local picture = new("ImageLabel", { Name = "Picture", BackgroundTransparency = 1, Image = PICTURE, ScaleType = Enum.ScaleType.Crop, AnchorPoint = Vector2.new(0.55, 0.5), Position = UDim2.fromScale(0.55, 0.5), Size = UDim2.fromScale(1, 1), ZIndex = 1, Parent = screen })
+local function pictureTiles(parent: Instance): { ImageLabel }
+	local tiles = {}
+	for i, id in PICTURE_TILES do
+		local column, row = (i - 1) % 2, (i - 1) // 2
+		tiles[i] = new("ImageLabel", { BackgroundTransparency = 1, BorderSizePixel = 0, Image = id, Position = UDim2.fromScale(column / 2, row / 2), Size = UDim2.fromScale(0.5, 0.5), ZIndex = 1, Parent = parent })
+	end
+	return tiles
+end
+-- 16:9, always covering the screen; the anchor keeps the figure in view when the sides are cropped
+local function coverSize(area: Vector2, zoom: number): UDim2
+	local s = math.max(area.X / 16, area.Y / 9) * zoom
+	return UDim2.fromOffset(math.ceil(16 * s), math.ceil(9 * s))
+end
+local picture = new("Frame", { Name = "Picture", BackgroundTransparency = 1, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.65, 0.5), Position = UDim2.fromScale(0.65, 0.5), Size = UDim2.fromScale(1, 1), ZIndex = 1, Parent = screen })
+local pictureParts = pictureTiles(picture)
 local dim = new("Frame", { Name = "Flicker", BorderSizePixel = 0, BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 2, Parent = screen })
 local grain = new("ImageLabel", { Name = "Grain", BackgroundTransparency = 1, Image = GRAIN[1], ImageTransparency = 0.86, ScaleType = Enum.ScaleType.Tile, TileSize = UDim2.fromOffset(256, 256), Size = UDim2.fromScale(1, 1), ZIndex = 3, Parent = screen })
 local vignette = new("ImageLabel", { Name = "Vignette", BackgroundTransparency = 1, Image = VIGNETTE, ImageTransparency = 0.1, Size = UDim2.fromScale(1, 1), ZIndex = 4, Parent = screen })
 
 local hud = new("Frame", { Name = "Hud", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, Parent = hudGui })
 
--- title: built at TextSize 100 and sized with a UIScale, which scales around the AnchorPoint
-local titleHolder = new("Frame", { Name = "Title", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45), Size = UDim2.fromOffset(600, 140), Parent = hud })
+-- title: a fixed base size, resized with a UIScale, which scales around the AnchorPoint
+local titleHolder = new("Frame", { Name = "Title", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45), Size = UDim2.fromOffset(TITLE_SIZE.X, TITLE_SIZE.Y), Parent = hud })
 local titleScale = new("UIScale", { Parent = titleHolder })
-local title = new("TextLabel", { BackgroundTransparency = 1, Text = TITLE, FontFace = TITLE_FONT, TextSize = 100, TextColor3 = Color3.new(1, 1, 1), Size = UDim2.fromScale(1, 1), Parent = titleHolder })
-new("UIGradient", { Rotation = 90, Parent = title, Color = ColorSequence.new({
-	ColorSequenceKeypoint.new(0, IVORY),
-	ColorSequenceKeypoint.new(0.55, IVORY),
-	ColorSequenceKeypoint.new(0.72, BLOOD), -- the drips run red
-	ColorSequenceKeypoint.new(1, BLOOD),
-}) })
-local titleEdge = new("UIStroke", { Color = Color3.fromRGB(24, 0, 0), Thickness = 2, Transparency = 0.2, Parent = title })
+local function titleTiles(parent: Instance): { ImageLabel }
+	local tiles = {}
+	for i, id in TITLE_TILES do
+		tiles[i] = new("ImageLabel", { BackgroundTransparency = 1, BorderSizePixel = 0, Image = id, Position = UDim2.fromScale((i - 1) / 2, 0), Size = UDim2.fromScale(0.5, 1), Parent = parent })
+	end
+	return tiles
+end
+local title = titleTiles(titleHolder)
 
 local corner = new("Frame", { Name = "Corner", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -24, 1, -20), Size = UDim2.fromOffset(420, 100), Parent = hud })
 local cornerScale = new("UIScale", { Parent = corner })
@@ -154,11 +171,14 @@ local spout = new("Frame", { Name = "Spout", BorderSizePixel = 0, BackgroundColo
 
 local bgFade, titleFade, cornerFade = fader(), fader(), fader()
 bgFade.add(screen, "BackgroundTransparency")
-bgFade.add(picture, "ImageTransparency")
+for _, tile in pictureParts do
+	bgFade.add(tile, "ImageTransparency")
+end
 bgFade.add(grain, "ImageTransparency")
 bgFade.add(vignette, "ImageTransparency")
-titleFade.add(title, "TextTransparency")
-titleFade.add(titleEdge, "Transparency")
+for _, tile in title do
+	titleFade.add(tile, "ImageTransparency")
+end
 for _, pair in {
 	{ loadingText, "TextTransparency" }, { textEdge, "Transparency" }, { plinth, "BackgroundTransparency" },
 	{ body, "BackgroundTransparency" }, { bodyEdge, "Transparency" }, { fuel, "BackgroundTransparency" },
@@ -178,7 +198,6 @@ bgGui.Parent = playerGui
 hudGui.Parent = playerGui
 
 -- ================================================================ LAYOUT
-local textWidth = 560 -- measured once the font has loaded
 local inCorner = false -- where the title is (or is heading)
 
 local function viewport(): Vector2
@@ -193,11 +212,11 @@ end
 local function titleGoal(small: boolean): ({ [string]: any }, number)
 	local v = viewport()
 	if not small then
-		local s = math.min(v.X * 0.82 / textWidth, v.Y * 0.34 / 120)
+		local s = math.min(v.X * 0.82 / TITLE_SIZE.X, v.Y * 0.5 / TITLE_SIZE.Y)
 		return { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45) }, s
 	end
 	local k = cornerK()
-	local s = 270 * k / textWidth
+	local s = 330 * k / TITLE_SIZE.X
 	-- right edge sits beside the pump, baseline above the LOADING line
 	return { AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -math.floor(24 + 84 * k), 1, -math.floor(20 + 36 * k)) }, s
 end
@@ -213,7 +232,6 @@ local function placeTitle(small: boolean, seconds: number)
 		titleHolder.Position = goal.Position
 		titleScale.Scale = s
 	end
-	titleEdge.Thickness = small and 1 or 2
 end
 local function relayout()
 	local k = cornerK()
@@ -233,21 +251,8 @@ watchCamera()
 
 task.spawn(function()
 	pcall(function()
-		ContentProvider:PreloadAsync({ picture, vignette, grain, title })
+		ContentProvider:PreloadAsync({ picture, vignette, grain, title[1], title[2] }) -- picture: its tiles load with it
 	end)
-	local ok, bounds = pcall(function()
-		local params = Instance.new("GetTextBoundsParams")
-		params.Text = TITLE
-		params.Font = TITLE_FONT
-		params.Size = 100
-		params.Width = 4000
-		return TextService:GetTextBoundsAsync(params)
-	end)
-	if ok then
-		textWidth = bounds.X
-		titleHolder.Size = UDim2.fromOffset(bounds.X + 16, 140)
-		relayout()
-	end
 end)
 
 -- ================================================================ SOUND (AudioPlayer -> Wire -> speakers)
@@ -332,6 +337,8 @@ local function setPump(p: number)
 	end
 end
 
+local preloaded = false -- the station assets have all loaded
+
 -- station meshes and pictures to download, one entry per asset
 local function stationAssets(seen: { [string]: boolean }): { Instance }
 	local list = {}
@@ -360,10 +367,11 @@ end
 
 local function preload(my: number)
 	loaded, total = 0, 1
+	preloaded = false
 	if not game:IsLoaded() then
 		game.Loaded:Wait()
 	end
-	task.wait(1.5) -- the server moves the group to the station, which then streams in
+	task.wait(0.5) -- the server moves the group to the station, which then streams in
 	local seen: { [string]: boolean } = {}
 	local list = stationAssets(seen)
 	total = math.max(1, #list)
@@ -378,6 +386,7 @@ local function preload(my: number)
 		loaded = math.min(total, i + 5)
 	end
 	loaded = total
+	preloaded = true
 end
 
 local function finishNow(seconds: number)
@@ -411,7 +420,7 @@ local function drive(my: number)
 		local now = os.clock()
 		-- a slow push towards the station
 		local zoom = 1 + 0.09 * math.min(1, (now - started) / 30)
-		picture.Size = UDim2.fromScale(zoom, zoom)
+		picture.Size = coverSize(screen.AbsoluteSize, zoom)
 		if now >= grainAt then
 			grainAt = now + 0.08
 			grain.Image = GRAIN[rng:NextInteger(1, #GRAIN)]
@@ -443,11 +452,11 @@ local function drive(my: number)
 		setPump(shown)
 		loadingText.Text = shown >= 0.9999 and "READY" or ("LOADING" .. string.rep(".", math.floor(now * 2) % 4))
 
-		if phase == "finishing" and shown >= 0.9999 and now - phaseStarted > 1.2 then
+		if phase == "finishing" and shown >= 0.9999 and now - phaseStarted > 0.4 then
 			connection:Disconnect()
-			task.delay(0.6, function()
+			task.delay(0.2, function()
 				if my == run then
-					finishNow(1.8)
+					finishNow(1.2)
 				end
 			end)
 		elseif now - phaseStarted > STUCK then
@@ -546,9 +555,12 @@ local function teleportCover()
 	local gui = new("ScreenGui", { Name = "StationLoadingTeleport", IgnoreGuiInset = true, DisplayOrder = 1000 })
 	gui.ScreenInsets = Enum.ScreenInsets.None
 	local back = new("Frame", { BorderSizePixel = 0, BackgroundColor3 = Color3.new(0, 0, 0), Size = UDim2.fromScale(1, 1), Parent = gui })
-	new("ImageLabel", { BackgroundTransparency = 1, Image = PICTURE, ScaleType = Enum.ScaleType.Crop, Size = UDim2.fromScale(1, 1), Parent = back })
+	local still = new("Frame", { BackgroundTransparency = 1, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.65, 0.5), Position = UDim2.fromScale(0.65, 0.5), Size = coverSize(screen.AbsoluteSize, 1), Parent = back })
+	pictureTiles(still)
 	new("ImageLabel", { BackgroundTransparency = 1, Image = VIGNETTE, ImageTransparency = 0.1, Size = UDim2.fromScale(1, 1), Parent = back })
-	new("TextLabel", { BackgroundTransparency = 1, Text = TITLE, FontFace = TITLE_FONT, TextScaled = true, TextColor3 = IVORY, TextXAlignment = Enum.TextXAlignment.Right, AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -28, 1, -44), Size = UDim2.fromScale(0.24, 0.09), Parent = back })
+	local mark = new("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -28, 1, -44), Size = UDim2.fromScale(0.24, 0.2), Parent = back })
+	new("UIAspectRatioConstraint", { AspectRatio = TITLE_SIZE.X / TITLE_SIZE.Y, Parent = mark })
+	titleTiles(mark)
 	new("TextLabel", { BackgroundTransparency = 1, Text = "LOADING...", FontFace = TEXT_FONT, TextSize = 18, TextColor3 = IVORY, TextXAlignment = Enum.TextXAlignment.Right, AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -28, 1, -18), Size = UDim2.fromOffset(200, 22), Parent = back })
 	pcall(function()
 		TeleportService:SetTeleportGui(gui)
@@ -606,6 +618,14 @@ task.spawn(function()
 			stepAside()
 		elseif kind == "jobsDone" then
 			comeBack()
+			-- tell the server this screen is loaded, so the shift starts without a fixed wait
+			task.spawn(function()
+				local t0 = os.clock()
+				while not preloaded and os.clock() - t0 < 6 do
+					task.wait(0.1)
+				end
+				Remotes.get("RolePick"):FireServer("ready")
+			end)
 		end
 	end)
 end)

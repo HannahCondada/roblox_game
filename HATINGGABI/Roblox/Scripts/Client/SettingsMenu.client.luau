@@ -1,7 +1,6 @@
 -- HATINGGABI - settings menu (StarterPlayerScripts.SettingsMenu)
 -- Press [T] (or the gear button) to open. Every option is a player attribute that the
 -- game scripts read live:
---   HG_Brightness     0..1  -> screen brightness (ColorCorrection in Lighting)
 --   HG_CameraShake    bool  -> GameUI screen shake on scares
 --   HG_HeadBob        bool  -> FirstPersonController walking bob
 -- Changes are sent to ServerScriptService.SettingsStore, which saves them in a DataStore.
@@ -13,7 +12,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local player = Players.LocalPlayer
 
 local DEFAULTS = {
-	HG_Brightness = 0.5,
 	HG_CameraShake = true,
 	HG_HeadBob = true,
 }
@@ -30,24 +28,11 @@ local FONT = Enum.Font.Code
 local HOVER_T = 0.93 -- row highlight transparency
 
 -- ---------------------------------------------------------------- brightness effect
-local bright = Lighting:FindFirstChild("HG_UserBrightness") :: ColorCorrectionEffect?
-if not bright then
-	bright = Instance.new("ColorCorrectionEffect")
-	bright.Name = "HG_UserBrightness"
-	bright.Parent = Lighting
+-- (no brightness option: the night look is fixed by ShiftHUD; a leftover effect from an old session is removed)
+local oldBright = Lighting:FindFirstChild("HG_UserBrightness")
+if oldBright then
+	oldBright:Destroy()
 end
-local MIN_B, MAX_B = -0.15, 0.3
-local function applyBrightness()
-	local v = player:GetAttribute("HG_Brightness") or 0.5
-	-- 0.5 = game default (no change)
-	if v >= 0.5 then
-		bright.Brightness = (v - 0.5) * 2 * MAX_B
-	else
-		bright.Brightness = (0.5 - v) * 2 * MIN_B
-	end
-end
-applyBrightness()
-player:GetAttributeChangedSignal("HG_Brightness"):Connect(applyBrightness)
 
 -- ---------------------------------------------------------------- save to server
 local remote = ReplicatedStorage:WaitForChild("HG_SettingsSave", 10) :: RemoteEvent?
@@ -137,7 +122,7 @@ local shade = make("Frame", {
 	Visible = false,
 }, gui)
 
-local PW, PH = 480, 344
+local PW, PH = 480, 264
 local panel = make("Frame", {
 	Name = "Panel",
 	AnchorPoint = Vector2.new(0.5, 0.5),
@@ -180,7 +165,7 @@ local list = make("Frame", {
 	Name = "List",
 	BackgroundTransparency = 1,
 	Position = UDim2.fromOffset(24, 76),
-	Size = UDim2.new(1, -48, 0, 196),
+	Size = UDim2.new(1, -48, 0, 116),
 }, panel)
 make("UIListLayout", { Padding = UDim.new(0, 0), SortOrder = Enum.SortOrder.LayoutOrder }, list)
 
@@ -394,7 +379,6 @@ local function sliderRow(order: number, attr: string, title: string, desc: strin
 	end)
 end
 
-sliderRow(1, "HG_Brightness", "Brightness", "Adjust screen brightness (50% = default).")
 toggleRow(2, "HG_CameraShake", "Camera Shake", "Screen shakes during scares and impacts.")
 toggleRow(3, "HG_HeadBob", "Head Bobbing", "Camera moves gently while walking.")
 

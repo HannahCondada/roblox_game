@@ -15,9 +15,9 @@ local player = Players.LocalPlayer
 local Remotes = require(ReplicatedStorage:WaitForChild("Modules"):WaitForChild("Remotes"))
 
 local NIGHT = {
-	lighting = { ClockTime = 0.5, Brightness = 1, Ambient = Color3.fromRGB(22, 26, 30), OutdoorAmbient = Color3.fromRGB(34, 44, 50), ExposureCompensation = 0.1, EnvironmentDiffuseScale = 0.05, EnvironmentSpecularScale = 0.05 },
+	lighting = { ClockTime = 0.5, Brightness = 1, Ambient = Color3.fromRGB(40, 46, 52), OutdoorAmbient = Color3.fromRGB(58, 70, 78), ExposureCompensation = 0.4, EnvironmentDiffuseScale = 0.05, EnvironmentSpecularScale = 0.05 },
 	air = { Color = Color3.fromRGB(34, 44, 38), Decay = Color3.fromRGB(12, 18, 16), Density = 0.36, Offset = 0.12, Glare = 0, Haze = 1.6 },
-	grade = { Brightness = -0.02, Contrast = 0.12, Saturation = -0.18, TintColor = Color3.fromRGB(228, 240, 224) },
+	grade = { Brightness = 0.03, Contrast = 0.12, Saturation = -0.18, TintColor = Color3.fromRGB(228, 240, 224) },
 }
 -- per dread step (0..4): a little more fog and green, a little less colour
 local DREAD_STEP = { density = 0.025, haze = 0.15, saturation = -0.03, tintG = 2, tintRB = -4 }
